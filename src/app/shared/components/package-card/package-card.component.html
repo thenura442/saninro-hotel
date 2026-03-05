@@ -1,0 +1,70 @@
+<article
+  class="package-card"
+  [ngClass]="{
+    'package-card-highlighted': package.highlighted,
+    'package-card-dark': dark,
+    'package-card-light': !dark
+  }"
+  [appFadeIn]="animated ? 'up' : 'none'"
+>
+  <!-- Highlighted Badge -->
+  @if (package.highlighted) {
+    <div class="package-card-badge">Most Popular</div>
+  }
+
+  <!-- Header -->
+  <header class="package-card-header">
+    <h3 class="package-card-name">{{ package.name }}</h3>
+    
+    @if (package.tagline) {
+      <p class="package-card-tagline">{{ package.tagline }}</p>
+    }
+  </header>
+
+  <!-- Pricing -->
+  <div class="package-card-pricing">
+    @if (package.originalPrice) {
+      <span class="package-card-price-original">
+        ${{ package.originalPrice }}
+      </span>
+    }
+    <div class="package-card-price">
+      <span class="package-card-price-currency">$</span>
+      <span class="package-card-price-value">{{ package.price }}</span>
+      <span class="package-card-price-unit">/ {{ package.priceUnit || 'night' }}</span>
+    </div>
+  </div>
+
+  <!-- Description -->
+  @if (package.description) {
+    <p class="package-card-description">{{ package.description }}</p>
+  }
+
+  <!-- Inclusions -->
+  <ul class="package-card-inclusions">
+    @for (item of package.inclusions; track item.text) {
+      <li 
+        class="package-card-inclusion"
+        [ngClass]="{ 'not-included': !item.included }"
+      >
+        <app-icon 
+          [name]="item.included ? 'check' : 'x'" 
+          size="sm" 
+        />
+        <span>{{ item.text }}</span>
+      </li>
+    }
+  </ul>
+
+  <!-- CTA -->
+  <footer class="package-card-footer">
+    <app-cta-button
+      [label]="package.ctaLabel || 'Select Package'"
+      [routerLink]="package.ctaLink || '/contact'"
+      [queryParams]="{ package: package.id }"
+      [variant]="package.highlighted ? 'primary' : (dark ? 'outline-light' : 'outline')"
+      [fullWidth]="true"
+      icon="arrow-right"
+    />
+  </footer>
+</article>

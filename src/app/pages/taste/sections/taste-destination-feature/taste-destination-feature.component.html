@@ -1,0 +1,28 @@
+<section class="side-feature">
+  <div class="side-feature-content" appFadeIn="up">
+    <span class="side-feature-label">More Than a Restaurant</span>
+    <h2 class="side-feature-title">A <em>Destination</em>, Not Just Dinner</h2>
+    <p class="side-feature-desc">
+      Cloud 7 isn't just the restaurant at Saninro Hotel. It's a standalone destination that draws diners from across Colombo and beyond. Whether you're a hotel guest or just passing through, this is where Ragama comes alive after dark.
+    </p>
+    <div class="side-feature-highlights">
+      @for (highlight of highlights; track highlight.label) {
+        <div class="side-feature-highlight">
+          <div class="side-feature-highlight-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(highlight.icon)" />
+            </svg>
+          </div>
+          <span>{{ highlight.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="side-feature-visual with-image" appFadeIn="up" [fadeDelay]="0.2">
+    <img 
+      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=85" 
+      alt="Cloud 7 dining ambiance"
+      loading="lazy"
+    />
+  </div>
+</section>

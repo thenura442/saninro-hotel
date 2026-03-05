@@ -1,0 +1,46 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.marquee-section {
+  padding: 24px 0;
+  background: $black;
+  border-top: 1px solid rgba($white, 0.05);
+  border-bottom: 1px solid rgba($white, 0.05);
+  overflow: hidden;
+}
+
+.marquee {
+  display: flex;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding-right: 60px;
+  white-space: nowrap;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: $gray;
+
+  span {
+    color: $accent-light;
+    font-weight: 600;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

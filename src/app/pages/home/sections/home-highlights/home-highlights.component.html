@@ -1,0 +1,35 @@
+<section class="highlights">
+  <div class="highlights-header" appFadeIn="up">
+    <span class="highlights-label">Why Saninro</span>
+    <h2 class="highlights-title">Experiences that <em>define us</em></h2>
+  </div>
+
+  <div class="highlights-grid">
+    @for (highlight of highlights; track highlight.title; let i = $index) {
+      <div class="highlight-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+        <div class="highlight-card-image">
+          <img [src]="highlight.image" [alt]="highlight.title" loading="lazy" />
+          <span class="highlight-card-badge">{{ highlight.badge }}</span>
+        </div>
+        <div class="highlight-card-content">
+          <h3 class="highlight-card-title">{{ highlight.title }}</h3>
+          <p class="highlight-card-desc">{{ highlight.description }}</p>
+          <a [routerLink]="highlight.link" class="highlight-card-link">
+            {{ highlight.linkText }}
+            <svg viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Curved transition into dark section -->
+<div class="section-curve">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path d="M0,0 C480,80 960,80 1440,0 L1440,0 L0,0 Z"></path>
+  </svg>
+</div>

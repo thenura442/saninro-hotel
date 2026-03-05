@@ -1,0 +1,96 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.stay-intro {
+  padding: 120px 60px;
+  background: $white;
+
+  @include tablet {
+    padding: 80px $spacing-lg;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.stay-intro-inner {
+  max-width: $breakpoint-2xl;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+
+  @include desktop-small {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}
+
+.stay-intro-content {
+  max-width: 500px;
+}
+
+.stay-intro-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: $accent;
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+.stay-intro-title {
+  font-family: $font-heading;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 28px;
+  color: $black;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent;
+  }
+}
+
+.stay-intro-text {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: $warm-gray;
+}
+
+.stay-intro-image {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: -20px;
+    bottom: -20px;
+    border: 1px solid $accent;
+    border-radius: 8px;
+    opacity: 0.3;
+  }
+
+  img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 8px;
+    position: relative;
+    z-index: 1;
+
+    @include desktop-small {
+      height: 400px;
+    }
+
+    @include mobile {
+      height: 300px;
+    }
+  }
+}

@@ -1,0 +1,110 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.concierge {
+  padding: 120px 60px;
+  background: $black;
+
+  @include desktop-small {
+    padding: 100px 40px;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.concierge-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.concierge-header {
+  text-align: center;
+  margin-bottom: 60px;
+
+  h2 {
+    font-family: $font-heading;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: $white;
+
+    em {
+      font-family: $font-accent;
+      font-style: italic;
+      color: $accent-light;
+    }
+  }
+}
+
+.concierge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  @include desktop-small {
+    grid-template-columns: 1fr;
+  }
+}
+
+.concierge-card {
+  background: rgba($white, 0.03);
+  border: 1px solid rgba($white, 0.08);
+  border-radius: 16px;
+  padding: 40px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: $accent;
+    transform: translateY(-4px);
+  }
+
+  @include mobile {
+    padding: 28px;
+  }
+
+  h3 {
+    font-family: $font-heading;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: $white;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: $gray;
+    margin-bottom: 20px;
+  }
+}
+
+.concierge-card-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $accent-glow;
+  border-radius: 12px;
+  margin-bottom: 24px;
+
+  svg {
+    width: 28px;
+    height: 28px;
+    stroke: $accent-light;
+    stroke-width: 1.5;
+    fill: none;
+  }
+}
+
+.concierge-card-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $accent-light;
+  padding: 8px 16px;
+  background: $accent-glow;
+  border-radius: 100px;
+}

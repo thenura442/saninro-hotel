@@ -1,0 +1,108 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.schedule {
+  padding: 120px 60px;
+  background: $black;
+
+  @include desktop-small {
+    padding: 100px 40px;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.schedule-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.schedule-header {
+  text-align: center;
+  margin-bottom: 50px;
+
+  h2 {
+    font-family: $font-heading;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: $white;
+
+    em {
+      font-family: $font-accent;
+      font-style: italic;
+      color: $accent-light;
+    }
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: $gray;
+  }
+}
+
+.schedule-table {
+  background: rgba($white, 0.03);
+  border: 1px solid rgba($white, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 24px;
+  padding: 24px 32px;
+  align-items: center;
+  border-bottom: 1px solid rgba($white, 0.08);
+  transition: background 0.3s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: rgba($white, 0.02);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    text-align: center;
+  }
+}
+
+.schedule-time {
+  font-family: $font-heading;
+  font-size: 1.1rem;
+  color: $accent-light;
+}
+
+.schedule-train {
+  font-size: 1rem;
+  font-weight: 500;
+  color: $white;
+}
+
+.schedule-dest {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $accent-warm;
+  background: rgba($accent-warm, 0.15);
+  padding: 8px 16px;
+  border-radius: 100px;
+
+  @include mobile {
+    justify-self: center;
+  }
+}
+
+.schedule-disclaimer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: $gray;
+}

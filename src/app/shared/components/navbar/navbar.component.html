@@ -1,0 +1,89 @@
+<nav [ngClass]="navClasses()">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <a routerLink="/" class="navbar-logo" (click)="closeMobileMenu()">
+      <span class="navbar-logo-text">Saninro</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="navbar-links">
+      @for (link of navLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="active"
+          class="navbar-link"
+          (click)="onNavLinkClick(link)"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </div>
+
+    <!-- Desktop CTA -->
+    <div class="navbar-cta">
+      <app-cta-button
+        label="Book Now"
+        routerLink="/contact"
+        variant="primary"
+        size="sm"
+        icon="arrow-right"
+        (clicked)="onBookNowClick()"
+      />
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="navbar-toggle"
+      [class.active]="isMobileMenuOpen()"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="isMobileMenuOpen()"
+      aria-label="Toggle menu"
+    >
+      <span class="navbar-toggle-line"></span>
+      <span class="navbar-toggle-line"></span>
+      <span class="navbar-toggle-line"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="navbar-mobile" [class.open]="isMobileMenuOpen()">
+    <div class="navbar-mobile-content">
+      <div class="navbar-mobile-links">
+        @for (link of navLinks; track link.path; let i = $index) {
+         <a 
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            class="navbar-mobile-link"
+            [style.transitionDelay]="(i * 0.05) + 's'"
+            (click)="onNavLinkClick(link)"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </div>
+
+      <div class="navbar-mobile-cta">
+        <app-cta-button
+          label="Book Now"
+          routerLink="/contact"
+          variant="primary"
+          size="lg"
+          [fullWidth]="true"
+          icon="arrow-right"
+          (clicked)="onBookNowClick()"
+        />
+      </div>
+
+      <div class="navbar-mobile-contact">
+        <a href="tel:+94112958888" class="navbar-mobile-contact-item">
+          <app-icon name="phone" size="sm" />
+          <span>+94 11 295 8888</span>
+        </a>
+        <a href="mailto:hello&#64;saninro.com" class="navbar-mobile-contact-item">
+          <app-icon name="email" size="sm" />
+          <span>hello&#64;saninro.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

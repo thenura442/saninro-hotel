@@ -1,0 +1,21 @@
+<section class="quote-section">
+  <div class="quote-headline" appFadeIn="up">
+    <p class="quote-headline-text">{{ headline.text }}</p>
+    <p class="quote-headline-source">{{ headline.source }}</p>
+  </div>
+
+  <div class="quote-inner">
+    <div class="quote-image-wrap" appFadeIn="up">
+      <img 
+        src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=800&q=85" 
+        alt="Train through Sri Lanka tea country"
+        loading="lazy"
+      />
+    </div>
+    <div class="quote-content" appFadeIn="up" [fadeDelay]="0.2">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">{{ testimonial.quote }}</p>
+      <p class="quote-attr">{{ testimonial.author }} — {{ testimonial.location }}</p>
+    </div>
+  </div>
+</section>

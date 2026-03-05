@@ -1,0 +1,23 @@
+<section class="rooftop-photos">
+  <div class="rooftop-photos-inner" appFadeIn="up">
+    <span class="rooftop-photos-badge">Picture Perfect</span>
+    <h2 class="rooftop-photos-title">Lotus Tower <em>Backdrop</em></h2>
+    <p class="rooftop-photos-desc">
+      Our rooftop offers something no other venue in the region can match—unobstructed views of Sri Lanka's iconic Lotus Tower. As the sun sets, your photos will capture a moment that's truly one of a kind.
+    </p>
+
+    <div class="photo-features">
+      @for (feature of features; track feature.title) {
+        <div class="photo-feature">
+          <div class="photo-feature-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(feature.icon)" />
+            </svg>
+          </div>
+          <h4>{{ feature.title }}</h4>
+          <p>{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+<div 
+  class="accordion"
+  [ngClass]="{
+    'accordion-dark': dark,
+    'accordion-light': !dark
+  }"
+>
+  @for (item of items; track item.id; let i = $index) {
+    <div 
+      class="accordion-item"
+      [ngClass]="{ 'accordion-item-open': isOpen(item.id) }"
+      [appFadeIn]="animated ? 'up' : 'none'"
+      [fadeDelay]="i * 0.05"
+    >
+      <button
+        class="accordion-header"
+        (click)="toggle(item.id)"
+        [attr.aria-expanded]="isOpen(item.id)"
+        [attr.aria-controls]="'accordion-content-' + item.id"
+      >
+        <span class="accordion-question">{{ item.question }}</span>
+        <span class="accordion-icon">
+          <app-icon name="chevron-down" size="sm" />
+        </span>
+      </button>
+      
+      <div 
+        class="accordion-content"
+        [id]="'accordion-content-' + item.id"
+        [attr.aria-hidden]="!isOpen(item.id)"
+      >
+        <div class="accordion-answer">
+          {{ item.answer }}
+        </div>
+      </div>
+    </div>
+  }
+</div>

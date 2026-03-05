@@ -1,0 +1,34 @@
+<section class="grand-blue">
+  <div class="grand-blue-glow left"></div>
+  <div class="grand-blue-glow right"></div>
+
+  <div class="grand-blue-inner">
+    <div class="grand-blue-content" appFadeIn="up">
+      <span class="grand-blue-badge">Signature Package</span>
+      <h2 class="grand-blue-title">Grand Blue <em>Weddings</em></h2>
+      <p class="grand-blue-desc">
+        Our most comprehensive wedding package, designed for couples who want every detail handled with precision and elegance. From the first consultation to the final farewell, we're with you every step of the way.
+      </p>
+      <div class="grand-blue-features">
+        @for (feature of features; track feature.label) {
+          <div class="grand-blue-feature">
+            <div class="grand-blue-feature-icon">
+              <svg viewBox="0 0 24 24">
+                <path [attr.d]="getIconPath(feature.icon)" />
+              </svg>
+            </div>
+            <span>{{ feature.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="grand-blue-images" appFadeIn="up" [fadeDelay]="0.2">
+      @for (image of images; track image.src) {
+        <div class="grand-blue-img" [class.span]="image.span">
+          <img [src]="image.src" [alt]="image.alt" loading="lazy" />
+        </div>
+      }
+    </div>
+  </div>
+</section>

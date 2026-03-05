@@ -1,0 +1,84 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.testimonial {
+  background: $white;
+  padding: 140px 60px;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: $accent-gradient;
+  }
+
+  @include desktop-small {
+    padding: 100px 40px;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.testimonial-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.testimonial-stars {
+  font-size: 1.2rem;
+  letter-spacing: 8px;
+  color: $accent-warm;
+  margin-bottom: 32px;
+}
+
+.testimonial-text {
+  font-family: $font-accent;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  color: $black;
+
+  @include mobile {
+    font-size: 1.2rem;
+  }
+}
+
+.testimonial-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.author-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid $accent;
+  padding: 2px;
+}
+
+.author-info {
+  text-align: left;
+}
+
+.author-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: $black;
+}
+
+.author-location {
+  font-size: 0.75rem;
+  color: $accent;
+}

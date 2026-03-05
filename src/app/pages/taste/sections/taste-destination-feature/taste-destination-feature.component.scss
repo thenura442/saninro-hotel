@@ -1,0 +1,131 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.side-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 550px;
+  background: $black;
+
+  @include desktop-small {
+    grid-template-columns: 1fr;
+  }
+}
+
+.side-feature-content {
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: $black;
+
+  @include desktop-small {
+    padding: 60px 40px;
+  }
+
+  @include mobile {
+    padding: 50px $spacing-md;
+  }
+}
+
+.side-feature-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  position: relative;
+  overflow: hidden;
+  background: $black;
+
+  @include desktop-small {
+    min-height: 350px;
+    padding: 40px;
+  }
+
+  @include mobile {
+    min-height: 280px;
+    padding: 30px;
+  }
+
+  img {
+    max-width: 85%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba($black, 0.5);
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.side-feature-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $accent-warm;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.side-feature-title {
+  font-family: $font-heading;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  color: $white;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent-light;
+  }
+}
+
+.side-feature-desc {
+  font-size: 1rem;
+  color: rgba($white, 0.6);
+  line-height: 1.8;
+  margin-bottom: 30px;
+  max-width: 450px;
+}
+
+.side-feature-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  @include mobile {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.side-feature-highlight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.side-feature-highlight-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba($accent-warm, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: $accent-warm;
+    stroke-width: 1.5;
+    fill: none;
+  }
+}
+
+.side-feature-highlight span {
+  font-size: 0.85rem;
+  color: rgba($white, 0.8);
+}

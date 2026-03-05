@@ -1,0 +1,106 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: $border-radius-xl;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+  
+  // Apply filter for muted look
+  filter: brightness(1.05) saturate(0.25) contrast(0.95) grayscale(0.3);
+}
+
+.map-fallback {
+  @include flex-center;
+  width: 100%;
+  height: 100%;
+  background: $off-white;
+  color: $gray;
+  font-size: $font-size-base;
+}
+
+// Custom marker styles
+:global {
+  .custom-marker {
+    background: none;
+    border: none;
+  }
+
+  .marker-pin {
+    width: 100%;
+    height: 100%;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+
+    &.marker-active {
+      animation: markerPulse 2s infinite;
+    }
+  }
+
+  .marker-inner {
+    width: 40%;
+    height: 40%;
+    background: white;
+    border-radius: 50%;
+    transform: rotate(45deg);
+  }
+
+  @keyframes markerPulse {
+    0%, 100% {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(123, 48, 82, 0.4);
+    }
+    50% {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 15px rgba(123, 48, 82, 0);
+    }
+  }
+
+  // Popup styles
+  .leaflet-popup-content-wrapper {
+    background: $dark;
+    color: $white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-lg;
+  }
+
+  .leaflet-popup-content {
+    margin: 12px 16px;
+
+    .map-popup {
+      h4 {
+        font-family: $font-heading;
+        font-size: $font-size-base;
+        margin-bottom: 4px;
+      }
+
+      p {
+        font-size: $font-size-sm;
+        color: rgba($white, 0.7);
+        margin: 0;
+      }
+    }
+  }
+
+  .leaflet-popup-tip {
+    background: $dark;
+  }
+
+  .leaflet-popup-close-button {
+    color: rgba($white, 0.5) !important;
+
+    &:hover {
+      color: $white !important;
+    }
+  }
+}

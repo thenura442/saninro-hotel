@@ -1,0 +1,178 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.directions-section {
+  padding: 120px 60px;
+  background: $white;
+
+  @include desktop-small {
+    padding: 100px 40px;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.directions-header {
+  text-align: center;
+  margin-bottom: 50px;
+
+  .section-title {
+    font-family: $font-heading;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: $black;
+
+    em {
+      font-family: $font-accent;
+      font-style: italic;
+      color: $accent;
+    }
+  }
+}
+
+.directions-subtitle {
+  font-size: 1rem;
+  color: $gray;
+}
+
+.directions-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.directions-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  background: transparent;
+  border: 1px solid $gray-light;
+  color: $gray;
+  cursor: pointer;
+  border-radius: 100px;
+  transition: all 0.3s ease;
+  font-family: $font-body;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  &:hover {
+    border-color: $accent;
+    color: $accent;
+  }
+
+  &.active {
+    background: $accent-gradient;
+    border-color: transparent;
+    color: $white;
+  }
+}
+
+.directions-panels {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.directions-panel {
+  animation: fadeIn 0.4s ease;
+
+  &.active {
+    display: block;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.directions-panel-content {
+  background: $off-white;
+  border-radius: 20px;
+  padding: 40px;
+
+  @include mobile {
+    padding: 28px;
+  }
+
+  h3 {
+    font-family: $font-heading;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: $black;
+  }
+
+  > p {
+    font-size: 1rem;
+    color: $gray-dark;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+}
+
+.directions-steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0;
+
+  li {
+    counter-increment: step;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid $gray-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &::before {
+      content: counter(step);
+      width: 32px;
+      height: 32px;
+      background: $accent-gradient;
+      color: $white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    span {
+      padding-top: 4px;
+      font-size: 0.95rem;
+      color: $gray-dark;
+      line-height: 1.6;
+    }
+  }
+}

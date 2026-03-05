@@ -1,0 +1,36 @@
+<!-- Preloader (First Load Only) -->
+@if (showPreloader && isBrowser) {
+  <app-preloader (complete)="onPreloaderComplete()" />
+}
+
+<!-- Main Site -->
+<div class="site-wrapper" id="siteWrapper" [class.loaded]="!isLoading">
+  <app-navbar (menuToggle)="toggleMobileMenu()" />
+  
+  <main class="main-content">
+    <router-outlet />
+  </main>
+  
+  <app-footer />
+</div>
+
+<!-- Mobile Menu -->
+<app-mobile-menu 
+  [isOpen]="isMobileMenuOpen()" 
+  (closeMenu)="closeMobileMenu()" 
+/>
+
+<!-- Page Transition -->
+<app-page-transition />
+
+<!-- Scroll to Top -->
+<app-scroll-to-top />
+
+<!-- Toast Notifications -->
+<app-toast />
+
+<!-- Cookie Consent -->
+<app-cookie-consent />
+
+<!-- Lightbox -->
+<app-lightbox />

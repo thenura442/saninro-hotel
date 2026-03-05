@@ -1,0 +1,95 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.stay-cta {
+  background: $off-white;
+  padding: 100px 60px;
+
+  @include tablet {
+    padding: 80px $spacing-lg;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.stay-cta-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stay-cta-title {
+  font-family: $font-heading;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  margin-bottom: 20px;
+  color: $black;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent;
+  }
+}
+
+.stay-cta-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: $warm-gray;
+  margin-bottom: 36px;
+}
+
+.stay-cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: $white;
+  text-decoration: none;
+  padding: 16px 32px;
+  background: $accent-gradient;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: $accent-gradient-hover;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px $accent-glow;
+  }
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: $accent;
+  text-decoration: none;
+  padding: 16px 32px;
+  border: 1px solid $accent;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: $accent-gradient;
+    color: $white;
+    border-color: transparent;
+  }
+}

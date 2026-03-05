@@ -1,0 +1,21 @@
+<section class="refresh" id="menu">
+  <div class="refresh-inner">
+    <div class="section-header" appFadeIn="up">
+      <span class="section-label">Refreshments</span>
+      <h2 class="section-title">Sip & <em>Splash</em></h2>
+      <p class="section-subtitle">Refreshments delivered to your lounger</p>
+    </div>
+
+    <div class="refresh-list" appFadeIn="up" [fadeDelay]="0.2">
+      @for (item of items; track item.name) {
+        <div class="refresh-item">
+          <div class="refresh-item-info">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+          <span class="refresh-item-price">{{ item.price }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

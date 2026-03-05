@@ -1,0 +1,22 @@
+<section class="amenities-section">
+  <div class="amenities-inner">
+    <div class="amenities-header" appFadeIn="up">
+      <span class="amenities-label">In Every Room</span>
+      <h2 class="amenities-title">Amenities that <em>matter</em></h2>
+    </div>
+
+    <div class="amenities-grid">
+      @for (amenity of amenities; track amenity.name; let i = $index) {
+        <div class="amenity-item" appFadeIn="up" [fadeDelay]="i * 0.05">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(amenity.icon)" />
+            </svg>
+          </div>
+          <h4 class="amenity-name">{{ amenity.name }}</h4>
+          <p class="amenity-desc">{{ amenity.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

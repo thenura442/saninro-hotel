@@ -1,0 +1,30 @@
+<div
+  class="timeline-item"
+  [ngClass]="{
+    'timeline-item-right': isRight,
+    'timeline-item-highlight': item.highlight,
+    'timeline-item-dark': dark,
+    'timeline-item-light': !dark
+  }"
+  [appFadeIn]="animated ? (isRight ? 'left' : 'right') : 'none'"
+  [fadeDelay]="index * 0.1"
+>
+  <!-- Connector -->
+  <div class="timeline-connector">
+    <div class="timeline-dot">
+      @if (item.icon) {
+        <app-icon [name]="item.icon" size="sm" />
+      }
+    </div>
+    <div class="timeline-line"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="timeline-content">
+    <span class="timeline-time">{{ item.time }}</span>
+    <h4 class="timeline-title">{{ item.title }}</h4>
+    @if (item.description) {
+      <p class="timeline-description">{{ item.description }}</p>
+    }
+  </div>
+</div>

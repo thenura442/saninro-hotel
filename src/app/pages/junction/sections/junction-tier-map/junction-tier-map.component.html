@@ -1,0 +1,78 @@
+<section class="tier-map">
+  <div class="tier-map-glow left" [class.active]="activeTier() >= 1"></div>
+  <div class="tier-map-glow right" [class.active]="activeTier() >= 2"></div>
+
+  <div class="section-header" appFadeIn="up">
+    <span class="section-label">Explore From Saninro</span>
+    <h2 class="section-title">Your 3-Tier Gateway to <em>Sri Lanka</em></h2>
+    <p class="section-subtitle">From walking distance essentials to island-wide adventures—everything is within reach</p>
+  </div>
+
+  <div class="tier-tabs">
+    @for (tier of tiers; track tier.id) {
+      <button 
+        class="tier-tab" 
+        [class.active]="isActiveTier(tier.id)"
+        (click)="setTier(tier.id)"
+      >
+        {{ tier.label }}
+      </button>
+    }
+  </div>
+
+  <div class="tier-content">
+    @if (getActiveTierData(); as tierData) {
+      <div class="tier-panel active">
+        <div class="tier-panel-header">
+          <h3 class="tier-panel-title">{{ tierData.title }}</h3>
+          <p class="tier-panel-desc">{{ tierData.description }}</p>
+        </div>
+
+        <div class="locations-grid">
+          @for (location of tierData.locations; track location.name; let i = $index) {
+            <div class="location-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+              <div class="location-card-header">
+                <div class="location-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path [attr.d]="getIconPath(location.icon)" />
+                  </svg>
+                </div>
+                <div class="location-card-distance">{{ location.distance }}</div>
+              </div>
+              <h3 class="location-card-name">{{ location.name }}</h3>
+              <p class="location-card-detail">{{ location.detail }}</p>
+              <div class="location-card-time">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                {{ location.time }}
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="rings-visual" appFadeIn="up">
+    <div class="ring ring-3" [class.active]="isRingActive(2)"></div>
+    <div class="ring ring-2" [class.active]="isRingActive(1)"></div>
+    <div class="ring ring-1" [class.active]="isRingActive(0)"></div>
+    <div class="ring-center">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+    </div>
+    @for (label of ringLabels; track label; let i = $index) {
+      <span 
+        class="ring-label" 
+        [class.active]="isRingLabelActive(i)"
+        [ngClass]="'ring-label-' + (i + 1)"
+      >
+        {{ label }}
+      </span>
+    }
+  </div>
+</section>

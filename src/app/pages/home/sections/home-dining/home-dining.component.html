@@ -1,0 +1,25 @@
+<section class="dining-section">
+  <div class="dining" id="dining">
+    <div class="dining-grid">
+      <div class="dining-content" appFadeIn="up">
+        <p class="dining-label">Cloud 7 Rooftop</p>
+        <h2 class="dining-title">Dine above <em>the city</em></h2>
+        <p class="dining-text">
+          Seven floors up, Ragama transforms. Our rooftop restaurant serves Sri Lankan flavors through a contemporary lens—paddy field views during golden hour, craft cocktails after dark.
+        </p>
+        <a routerLink="/taste" class="dining-link">View the menu →</a>
+      </div>
+      <div class="dining-images">
+        @for (image of images; track image.alt; let i = $index) {
+          <div class="dining-img" appFadeIn="up" [fadeDelay]="i * 0.1">
+            <img [src]="image.src" [alt]="image.alt" loading="lazy" />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="line-divider">
+    <span></span>
+  </div>
+</section>

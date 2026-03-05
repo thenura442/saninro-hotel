@@ -1,0 +1,178 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba($black, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobile-menu-drawer {
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  background: $black;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  @include mobile {
+    max-width: 100%;
+  }
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  border-bottom: 1px solid rgba($white, 0.08);
+
+  @include mobile {
+    padding: 20px $spacing-md;
+  }
+}
+
+.mobile-menu-logo {
+  font-family: $font-heading;
+  font-size: 1.4rem;
+  color: $white;
+}
+
+.mobile-menu-close {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($white, 0.05);
+  border: 1px solid rgba($white, 0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke: $white;
+    stroke-width: 2;
+  }
+
+  &:hover {
+    background: $accent;
+    border-color: $accent;
+  }
+}
+
+.mobile-menu-nav {
+  flex: 1;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  @include mobile {
+    padding: 32px $spacing-md;
+  }
+}
+
+.mobile-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  text-decoration: none;
+  border-bottom: 1px solid rgba($white, 0.06);
+  transition: all 0.3s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover,
+  &.active {
+    padding-left: 12px;
+
+    .mobile-menu-link-number {
+      color: $accent-light;
+    }
+
+    .mobile-menu-link-text {
+      color: $white;
+    }
+  }
+
+  &.active {
+    .mobile-menu-link-text {
+      color: $accent-light;
+    }
+  }
+}
+
+.mobile-menu-link-number {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba($white, 0.3);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.mobile-menu-link-text {
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  color: rgba($white, 0.7);
+  transition: color 0.3s ease;
+}
+
+.mobile-menu-footer {
+  padding: 32px;
+  border-top: 1px solid rgba($white, 0.08);
+  background: rgba($white, 0.02);
+
+  @include mobile {
+    padding: 24px $spacing-md;
+  }
+}
+
+.mobile-menu-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+
+  a, span {
+    font-size: 0.85rem;
+    color: rgba($white, 0.5);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  a:hover {
+    color: $accent-light;
+  }
+}
+
+.mobile-menu-social {
+  display: flex;
+  gap: 24px;
+
+  a {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba($white, 0.4);
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $accent-light;
+    }
+  }
+}

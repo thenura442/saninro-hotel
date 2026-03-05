@@ -1,0 +1,475 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.package-card {
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-lg;
+  border-radius: $border-radius-xl;
+  transition: transform $transition-base, box-shadow $transition-base;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-8px);
+  }
+}
+
+// Light theme
+.package-card-light {
+  background: $white;
+  border: 1px solid $gray-light;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+  }
+
+  .package-card-name {
+    color: $black;
+  }
+
+  .package-card-tagline {
+    color: $accent;
+  }
+
+  .package-card-price-original {
+    color: $gray;
+  }
+
+  .package-card-price-currency,
+  .package-card-price-value {
+    color: $black;
+  }
+
+  .package-card-price-unit {
+    color: $gray;
+  }
+
+  .package-card-description {
+    color: $gray;
+  }
+
+  .package-card-inclusion {
+    color: $gray-dark;
+
+    app-icon {
+      color: $accent;
+    }
+
+    &.not-included {
+      color: $gray;
+
+      app-icon {
+        color: $gray;
+      }
+    }
+  }
+}
+
+// Dark theme
+.package-card-dark {
+  @include card-dark;
+
+  .package-card-name {
+    color: $white;
+  }
+
+  .package-card-tagline {
+    color: $accent-light;
+  }
+
+  .package-card-price-original {
+    color: rgba($white, 0.5);
+  }
+
+  .package-card-price-currency,
+  .package-card-price-value {
+    color: $white;
+  }
+
+  .package-card-price-unit {
+    color: rgba($white, 0.5);
+  }
+
+  .package-card-description {
+    color: rgba($white, 0.6);
+  }
+
+  .package-card-inclusion {
+    color: rgba($white, 0.8);
+
+    app-icon {
+      color: $accent-light;
+    }
+
+    &.not-included {
+      color: rgba($white, 0.4);
+
+      app-icon {
+        color: rgba($white, 0.3);
+      }
+    }
+  }
+}
+
+// Highlighted variant
+.package-card-highlighted {
+  border-color: $accent !important;
+  box-shadow: 0 0 0 1px $accent, $shadow-md;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: $accent-gradient;
+    border-radius: $border-radius-xl $border-radius-xl 0 0;
+  }
+}
+
+// Badge
+.package-card-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  background: $accent-gradient;
+  color: $white;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  border-radius: $border-radius-full;
+  white-space: nowrap;
+}
+
+// Header
+.package-card-header {
+  text-align: center;
+  margin-bottom: $spacing-md;
+}
+
+.package-card-name {
+  @include heading-style;
+  font-size: $font-size-xl;
+  margin-bottom: 4px;
+}
+
+.package-card-tagline {
+  @include italic-accent;
+  font-size: $font-size-sm;
+}
+
+// Pricing
+.package-card-pricing {
+  text-align: center;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid rgba($gray-light, 0.5);
+
+  .package-card-dark & {
+    border-color: rgba($white, 0.08);
+  }
+}
+
+.package-card-price-original {
+  display: block;
+  font-size: $font-size-base;
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+
+.package-card-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.package-card-price-currency {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+}
+
+.package-card-price-value {
+  font-family: $font-heading;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.package-card-price-unit {
+  font-size: $font-size-base;
+  margin-left: 4px;
+}
+
+// Description
+.package-card-description {
+  text-align: center;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  margin-bottom: $spacing-md;
+}
+
+// Inclusions
+.package-card-inclusions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  flex: 1;
+}
+
+.package-card-inclusion {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-base;
+
+  &.not-included {
+    text-decoration: line-through;
+  }
+}
+
+// Footer
+.package-card-footer {
+  margin-top: auto;
+}@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.package-card {
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-lg;
+  border-radius: $border-radius-xl;
+  transition: transform $transition-base, box-shadow $transition-base;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-8px);
+  }
+}
+
+// Light theme
+.package-card-light {
+  background: $white;
+  border: 1px solid $gray-light;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+  }
+
+  .package-card-name {
+    color: $black;
+  }
+
+  .package-card-tagline {
+    color: $accent;
+  }
+
+  .package-card-price-original {
+    color: $gray;
+  }
+
+  .package-card-price-currency,
+  .package-card-price-value {
+    color: $black;
+  }
+
+  .package-card-price-unit {
+    color: $gray;
+  }
+
+  .package-card-description {
+    color: $gray;
+  }
+
+  .package-card-inclusion {
+    color: $gray-dark;
+
+    app-icon {
+      color: $accent;
+    }
+
+    &.not-included {
+      color: $gray;
+
+      app-icon {
+        color: $gray;
+      }
+    }
+  }
+}
+
+// Dark theme
+.package-card-dark {
+  @include card-dark;
+
+  .package-card-name {
+    color: $white;
+  }
+
+  .package-card-tagline {
+    color: $accent-light;
+  }
+
+  .package-card-price-original {
+    color: rgba($white, 0.5);
+  }
+
+  .package-card-price-currency,
+  .package-card-price-value {
+    color: $white;
+  }
+
+  .package-card-price-unit {
+    color: rgba($white, 0.5);
+  }
+
+  .package-card-description {
+    color: rgba($white, 0.6);
+  }
+
+  .package-card-inclusion {
+    color: rgba($white, 0.8);
+
+    app-icon {
+      color: $accent-light;
+    }
+
+    &.not-included {
+      color: rgba($white, 0.4);
+
+      app-icon {
+        color: rgba($white, 0.3);
+      }
+    }
+  }
+}
+
+// Highlighted variant
+.package-card-highlighted {
+  border-color: $accent !important;
+  box-shadow: 0 0 0 1px $accent, $shadow-md;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: $accent-gradient;
+    border-radius: $border-radius-xl $border-radius-xl 0 0;
+  }
+}
+
+// Badge
+.package-card-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  background: $accent-gradient;
+  color: $white;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  border-radius: $border-radius-full;
+  white-space: nowrap;
+}
+
+// Header
+.package-card-header {
+  text-align: center;
+  margin-bottom: $spacing-md;
+}
+
+.package-card-name {
+  @include heading-style;
+  font-size: $font-size-xl;
+  margin-bottom: 4px;
+}
+
+.package-card-tagline {
+  @include italic-accent;
+  font-size: $font-size-sm;
+}
+
+// Pricing
+.package-card-pricing {
+  text-align: center;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid rgba($gray-light, 0.5);
+
+  .package-card-dark & {
+    border-color: rgba($white, 0.08);
+  }
+}
+
+.package-card-price-original {
+  display: block;
+  font-size: $font-size-base;
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+
+.package-card-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.package-card-price-currency {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+}
+
+.package-card-price-value {
+  font-family: $font-heading;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.package-card-price-unit {
+  font-size: $font-size-base;
+  margin-left: 4px;
+}
+
+// Description
+.package-card-description {
+  text-align: center;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  margin-bottom: $spacing-md;
+}
+
+// Inclusions
+.package-card-inclusions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  flex: 1;
+}
+
+.package-card-inclusion {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-base;
+
+  &.not-included {
+    text-decoration: line-through;
+  }
+}
+
+// Footer
+.package-card-footer {
+  margin-top: auto;
+}

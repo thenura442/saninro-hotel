@@ -1,0 +1,10 @@
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-item">
+        <p class="stat-number">{{ stat.number }}</p>
+        <p class="stat-label">{{ stat.label }}</p>
+      </div>
+    }
+  </div>
+</div>

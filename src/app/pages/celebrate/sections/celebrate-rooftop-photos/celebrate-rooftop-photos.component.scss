@@ -1,0 +1,124 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.rooftop-photos {
+  padding: 120px 60px;
+  background: $black;
+  position: relative;
+  overflow: hidden;
+
+  @include desktop-small {
+    padding: 100px 40px;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, $accent-glow 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.rooftop-photos-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.rooftop-photos-badge {
+  display: inline-block;
+  padding: 10px 20px;
+  background: $accent-glow;
+  color: $accent-light;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+
+.rooftop-photos-title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  color: $white;
+  margin-bottom: 20px;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent-light;
+  }
+}
+
+.rooftop-photos-desc {
+  font-size: 1rem;
+  color: rgba($white, 0.6);
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.photo-features {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+
+  @include desktop-small {
+    gap: 40px;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+
+.photo-feature {
+  text-align: center;
+
+  h4 {
+    font-family: $font-heading;
+    font-size: 1rem;
+    font-weight: 400;
+    color: $white;
+    margin-bottom: 6px;
+  }
+
+  p {
+    font-size: 0.8rem;
+    color: rgba($white, 0.5);
+  }
+}
+
+.photo-feature-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 16px;
+  background: rgba($white, 0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba($white, 0.1);
+
+  svg {
+    width: 30px;
+    height: 30px;
+    stroke: $accent-light;
+    stroke-width: 1.5;
+    fill: none;
+  }
+}

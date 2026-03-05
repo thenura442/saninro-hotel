@@ -1,0 +1,29 @@
+<div
+  class="stat-item"
+  [ngClass]="{
+    'stat-item-dark': dark,
+    'stat-item-light': !dark,
+    'stat-item-left': align === 'left',
+    'stat-item-center': align === 'center',
+    'stat-item-right': align === 'right'
+  }"
+  appViewport
+  (viewportEnter)="onViewportEnter()"
+  [appFadeIn]="animated ? 'up' : 'none'"
+>
+  <div class="stat-value" #valueEl>
+    @if (stat.prefix) {
+      <span class="stat-prefix">{{ stat.prefix }}</span>
+    }
+    <span class="stat-number">{{ displayValue }}</span>
+    @if (stat.suffix) {
+      <span class="stat-suffix">{{ stat.suffix }}</span>
+    }
+  </div>
+
+  <div class="stat-label">{{ stat.label }}</div>
+
+  @if (stat.description) {
+    <p class="stat-description">{{ stat.description }}</p>
+  }
+</div>

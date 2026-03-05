@@ -1,0 +1,37 @@
+<section class="directions-section">
+  <div class="directions-header" appFadeIn="up">
+    <h2 class="section-title">Getting <em>Here</em></h2>
+    <p class="directions-subtitle">Multiple ways to reach us, no matter where you're coming from</p>
+  </div>
+
+  <div class="directions-tabs">
+    @for (tab of tabs; track tab.id) {
+      <button 
+        class="directions-tab" 
+        [class.active]="isActiveTab(tab.id)"
+        (click)="setActiveTab(tab.id)"
+      >
+        <svg viewBox="0 0 24 24">
+          <path [attr.d]="getIconPath(tab.icon)" />
+        </svg>
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <div class="directions-panels">
+    @if (getActiveTabData(); as tabData) {
+      <div class="directions-panel active">
+        <div class="directions-panel-content">
+          <h3>{{ tabData.title }}</h3>
+          <p>{{ tabData.description }}</p>
+          <ol class="directions-steps">
+            @for (step of tabData.steps; track step.text) {
+              <li><span>{{ step.text }}</span></li>
+            }
+          </ol>
+        </div>
+      </div>
+    }
+  </div>
+</section>

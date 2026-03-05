@@ -1,0 +1,22 @@
+<section class="schedule" id="schedule">
+  <div class="schedule-inner">
+    <div class="schedule-header" appFadeIn="up">
+      <h2>Express Train <em>Schedule</em></h2>
+      <p>Departures from Ragama Railway Station</p>
+    </div>
+
+    <div class="schedule-table" appFadeIn="up" [fadeDelay]="0.2">
+      @for (item of schedules; track item.train) {
+        <div class="schedule-row">
+          <span class="schedule-time">{{ item.time }}</span>
+          <span class="schedule-train">{{ item.train }}</span>
+          <span class="schedule-dest">{{ item.destination }}</span>
+        </div>
+      }
+    </div>
+
+    <p class="schedule-disclaimer">
+      Schedules subject to change by Sri Lanka Railways. Please verify before travel.
+    </p>
+  </div>
+</section>

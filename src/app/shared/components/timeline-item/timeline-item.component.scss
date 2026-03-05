@@ -1,0 +1,165 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.timeline-item {
+  display: flex;
+  gap: $spacing-md;
+  padding-bottom: $spacing-lg;
+  position: relative;
+
+  &:last-child {
+    padding-bottom: 0;
+
+    .timeline-line {
+      display: none;
+    }
+  }
+}
+
+// Light theme
+.timeline-item-light {
+  .timeline-dot {
+    background: $white;
+    border-color: $accent;
+    color: $accent;
+  }
+
+  .timeline-line {
+    background: $gray-light;
+  }
+
+  .timeline-time {
+    color: $accent;
+  }
+
+  .timeline-title {
+    color: $black;
+  }
+
+  .timeline-description {
+    color: $gray;
+  }
+
+  &.timeline-item-highlight {
+    .timeline-dot {
+      background: $accent;
+      color: $white;
+    }
+
+    .timeline-content {
+      background: $off-white;
+    }
+  }
+}
+
+// Dark theme
+.timeline-item-dark {
+  .timeline-dot {
+    background: $dark;
+    border-color: $accent-light;
+    color: $accent-light;
+  }
+
+  .timeline-line {
+    background: rgba($white, 0.1);
+  }
+
+  .timeline-time {
+    color: $accent-light;
+  }
+
+  .timeline-title {
+    color: $white;
+  }
+
+  .timeline-description {
+    color: rgba($white, 0.6);
+  }
+
+  &.timeline-item-highlight {
+    .timeline-dot {
+      background: $accent;
+      border-color: $accent;
+      color: $white;
+    }
+
+    .timeline-content {
+      background: rgba($white, 0.05);
+    }
+  }
+}
+
+// Connector
+.timeline-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.timeline-dot {
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid;
+  z-index: 1;
+  transition: all $transition-base;
+}
+
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  min-height: 30px;
+  margin-top: $spacing-xs;
+}
+
+// Content
+.timeline-content {
+  flex: 1;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius-lg;
+  transition: background $transition-base;
+}
+
+.timeline-time {
+  display: block;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.timeline-title {
+  @include heading-style;
+  font-size: $font-size-lg;
+  margin-bottom: 4px;
+}
+
+.timeline-description {
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+}
+
+// Right position
+.timeline-item-right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+// Highlight
+.timeline-item-highlight {
+  .timeline-dot {
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba($accent, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba($accent, 0);
+  }
+}

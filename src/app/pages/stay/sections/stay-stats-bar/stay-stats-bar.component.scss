@@ -1,0 +1,53 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.room-stats-bar {
+  background: $black;
+  padding: 40px 60px;
+  border-top: 1px solid rgba($white, 0.1);
+
+  @include tablet {
+    padding: 30px $spacing-lg;
+  }
+
+  @include mobile {
+    padding: 30px $spacing-md;
+  }
+}
+
+.room-stats-inner {
+  max-width: $breakpoint-2xl;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include mobile {
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+  }
+}
+
+.room-stat {
+  text-align: center;
+
+  @include mobile {
+    flex: 1 1 40%;
+  }
+}
+
+.room-stat-number {
+  font-family: $font-heading;
+  font-size: 2.5rem;
+  color: $accent-warm;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.room-stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba($white, 0.5);
+}

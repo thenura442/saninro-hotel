@@ -1,0 +1,19 @@
+<section class="gallery">
+  <div class="section-header" appFadeIn="up">
+    <span class="section-label">Captured Moments</span>
+    <h2 class="section-title">Real <em>Celebrations</em></h2>
+  </div>
+
+  <div class="gallery-grid">
+    @for (image of images; track image.src; let i = $index) {
+      <div 
+        class="gallery-item" 
+        [class.featured]="i === 0"
+        appFadeIn="up" 
+        [fadeDelay]="i * 0.1"
+      >
+        <img [src]="image.src" [alt]="image.alt" loading="lazy" />
+      </div>
+    }
+  </div>
+</section>

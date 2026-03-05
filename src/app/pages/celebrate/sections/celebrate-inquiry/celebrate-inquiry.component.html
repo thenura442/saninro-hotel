@@ -1,0 +1,98 @@
+<section class="inquiry" id="inquiry">
+  <div class="inquiry-glow left"></div>
+  <div class="inquiry-glow right"></div>
+
+  <div class="inquiry-inner">
+    <div class="inquiry-header" appFadeIn="up">
+      <h2>Plan Your <em>Celebration</em></h2>
+      <p>Tell us about your vision and we'll make it happen</p>
+    </div>
+
+    <form class="inquiry-form" (ngSubmit)="onSubmit()" appFadeIn="up" [fadeDelay]="0.2">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input 
+            type="text" 
+            id="name"
+            [(ngModel)]="formData.name"
+            name="name"
+            placeholder="John Doe"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input 
+            type="email" 
+            id="email"
+            [(ngModel)]="formData.email"
+            name="email"
+            placeholder="john@example.com"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input 
+            type="tel" 
+            id="phone"
+            [(ngModel)]="formData.phone"
+            name="phone"
+            placeholder="+94 77 123 4567"
+          />
+        </div>
+        <div class="form-group">
+          <label for="eventType">Event Type</label>
+          <select 
+            id="eventType"
+            [(ngModel)]="formData.eventType"
+            name="eventType"
+            required
+          >
+            <option value="">Select event type</option>
+            @for (type of eventTypes; track type.value) {
+              <option [value]="type.value">{{ type.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="preferredDate">Preferred Date</label>
+          <input 
+            type="date" 
+            id="preferredDate"
+            [(ngModel)]="formData.preferredDate"
+            name="preferredDate"
+          />
+        </div>
+        <div class="form-group">
+          <label for="expectedGuests">Expected Guests</label>
+          <select 
+            id="expectedGuests"
+            [(ngModel)]="formData.expectedGuests"
+            name="expectedGuests"
+          >
+            <option value="">Select range</option>
+            @for (range of guestRanges; track range.value) {
+              <option [value]="range.value">{{ range.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        class="form-submit"
+        [disabled]="isSubmitting()"
+      >
+        {{ isSubmitting() ? 'Submitting...' : 'Request Quote' }}
+      </button>
+    </form>
+  </div>
+</section>

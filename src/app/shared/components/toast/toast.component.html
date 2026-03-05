@@ -1,0 +1,25 @@
+<div class="toast-container">
+  @for (notification of notifications; track notification.id) {
+    <div 
+      class="toast" 
+      [ngClass]="'toast-' + notification.type"
+      [@toastAnimation]
+    >
+      <div class="toast-icon">
+        <app-icon [name]="getIcon(notification.type)" size="sm" />
+      </div>
+      
+      <p class="toast-message">{{ notification.message }}</p>
+      
+      @if (notification.dismissible) {
+        <button 
+          class="toast-close" 
+          (click)="dismiss(notification.id)"
+          aria-label="Dismiss notification"
+        >
+          <app-icon name="x" size="sm" />
+        </button>
+      }
+    </div>
+  }
+</div>

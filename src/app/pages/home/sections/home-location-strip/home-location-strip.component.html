@@ -1,0 +1,11 @@
+<div class="location-strip">
+  <div class="location-inner">
+    @for (stat of stats; track stat.description; let i = $index) {
+      <div class="location-item" appFadeIn="up" [fadeDelay]="i * 0.1">
+        <p class="location-number">{{ stat.number }}</p>
+        <p class="location-unit">{{ stat.unit }}</p>
+        <p class="location-desc">{{ stat.description }}</p>
+      </div>
+    }
+  </div>
+</div>

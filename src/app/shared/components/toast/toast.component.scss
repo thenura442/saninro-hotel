@@ -1,0 +1,95 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.toast-container {
+  position: fixed;
+  top: $spacing-md;
+  right: $spacing-md;
+  z-index: $z-toast;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  max-width: 400px;
+  width: calc(100% - #{$spacing-md * 2});
+
+  @include mobile {
+    top: auto;
+    bottom: $spacing-md;
+    left: $spacing-md;
+    right: $spacing-md;
+    max-width: none;
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background: $dark;
+  border-radius: $border-radius-lg;
+  border: 1px solid $card-border-dark;
+  box-shadow: $shadow-lg;
+  color: $white;
+
+  &-icon {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  &-message {
+    flex: 1;
+    font-size: $font-size-base;
+    line-height: $line-height-normal;
+    margin: 0;
+  }
+
+  &-close {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: rgba($white, 0.5);
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $white;
+    }
+  }
+
+  // Types
+  &-success {
+    border-left: 3px solid #10b981;
+
+    .toast-icon {
+      color: #10b981;
+    }
+  }
+
+  &-error {
+    border-left: 3px solid #ef4444;
+
+    .toast-icon {
+      color: #ef4444;
+    }
+  }
+
+  &-warning {
+    border-left: 3px solid #f59e0b;
+
+    .toast-icon {
+      color: #f59e0b;
+    }
+  }
+
+  &-info {
+    border-left: 3px solid $accent-light;
+
+    .toast-icon {
+      color: $accent-light;
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<section class="services">
+  <div class="services-inner">
+    <div class="section-header" appFadeIn="up">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Full Service <em>Planning</em></h2>
+    </div>
+
+    <div class="services-grid">
+      @for (service of services; track service.title; let i = $index) {
+        <div class="service-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(service.icon)" />
+            </svg>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

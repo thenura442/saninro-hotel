@@ -1,0 +1,86 @@
+<article
+  class="offer-card"
+  [ngClass]="{
+    'offer-card-compact': variant === 'compact',
+    'offer-card-featured': variant === 'featured',
+    'offer-card-dark': dark,
+    'offer-card-light': !dark
+  }"
+  [appFadeIn]="animated ? 'up' : 'none'"
+>
+  <!-- Image -->
+  <div class="offer-card-image">
+    <img
+      [appLazyLoad]="optimizedImage"
+      [lazyPlaceholder]="placeholderImage"
+      [alt]="offer.title"
+    />
+
+    <!-- Discount Badge -->
+    @if (offer.discountPercent) {
+      <span class="offer-card-discount">
+        {{ offer.discountPercent }}% OFF
+      </span>
+    }
+
+    <!-- Tags -->
+    @if (displayTags.length > 0) {
+      <div class="offer-card-tags">
+        @for (tag of displayTags; track tag) {
+          <span class="offer-card-tag">{{ tag }}</span>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Content -->
+  <div class="offer-card-content">
+    <header class="offer-card-header">
+      <h3 class="offer-card-title">{{ offer.title }}</h3>
+      
+      @if (offer.subtitle) {
+        <p class="offer-card-subtitle">{{ offer.subtitle }}</p>
+      }
+    </header>
+
+    @if (variant !== 'compact') {
+      <p class="offer-card-description">{{ offer.description }}</p>
+    }
+
+    <!-- Pricing -->
+    @if (hasDiscount) {
+      <div class="offer-card-pricing">
+        @if (offer.originalPrice) {
+          <span class="offer-card-price-original">
+            ${{ offer.originalPrice }}
+          </span>
+        }
+        @if (offer.discountedPrice) {
+          <span class="offer-card-price-discounted">
+            ${{ offer.discountedPrice }}
+          </span>
+        }
+      </div>
+    }
+
+    <!-- Valid Until -->
+    @if (offer.validUntil) {
+      <p class="offer-card-validity">
+        <app-icon name="calendar" size="xs" />
+        Valid until {{ offer.validUntil }}
+      </p>
+    }
+
+    <!-- CTA -->
+    <footer class="offer-card-footer">
+      <app-cta-button
+        [label]="offer.ctaLabel || 'View Offer'"
+        [routerLink]="offer.ctaLink || '/offers'"
+        [queryParams]="{ offer: offer.id }"
+        [variant]="dark ? 'outline-light' : 'outline'"
+        size="sm"
+        icon="arrow-right"
+      />
+    </footer>
+  </div>
+</article>

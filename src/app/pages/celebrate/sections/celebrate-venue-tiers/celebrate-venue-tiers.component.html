@@ -1,0 +1,45 @@
+<section class="venue-tiers" id="venues">
+  <div class="section-header" appFadeIn="up">
+    <span class="section-label">Our Venues</span>
+    <h2 class="section-title">Three Tiers of <em>Celebration</em></h2>
+    <p class="section-subtitle">From intimate gatherings to grand celebrations, we have the perfect space for your special day</p>
+  </div>
+
+  <div class="tiers-grid">
+    @for (venue of venues; track venue.name; let i = $index) {
+      <div 
+        class="tier-card" 
+        [class.featured]="venue.featured"
+        appFadeIn="up" 
+        [fadeDelay]="i * 0.1"
+      >
+        @if (venue.featured) {
+          <span class="featured-badge">Most Popular</span>
+        }
+        <div class="tier-card-image">
+          <img [src]="venue.image" [alt]="venue.name" loading="lazy" />
+        </div>
+        <div class="tier-card-content">
+          <h3 class="tier-card-name">{{ venue.name }}</h3>
+          <p class="tier-card-capacity">{{ venue.capacity }}</p>
+          <p class="tier-card-desc">{{ venue.description }}</p>
+          <ul class="tier-card-features">
+            @for (feature of venue.features; track feature.text) {
+              <li>
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                {{ feature.text }}
+              </li>
+            }
+          </ul>
+          <div class="tier-card-price">
+            <span class="tier-card-price-value">{{ venue.price }}</span>
+            <span class="tier-card-price-note">{{ venue.priceNote }}</span>
+          </div>
+          <a routerLink="/celebrate" fragment="inquiry" class="tier-card-cta">Inquire Now</a>
+        </div>
+      </div>
+    }
+  </div>
+</section>

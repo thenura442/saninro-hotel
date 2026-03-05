@@ -1,0 +1,10 @@
+<app-offers-hero />
+<app-offers-filter 
+  [activeFilter]="activeFilter()" 
+  (filterChange)="onFilterChange($event)" 
+/>
+<app-offers-grid [activeFilter]="activeFilter()" />
+<app-offers-featured />
+<app-offers-seasonal-banner />
+<app-offers-newsletter />
+<app-offers-terms />

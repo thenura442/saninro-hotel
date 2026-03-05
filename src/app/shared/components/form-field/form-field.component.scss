@@ -1,0 +1,194 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// Light theme
+.form-field-light {
+  .form-field-label {
+    color: $gray-dark;
+  }
+
+  .form-field-required {
+    color: #ef4444;
+  }
+
+  .form-field-input {
+    background: $white;
+    border-color: $gray-light;
+    color: $black;
+
+    &::placeholder {
+      color: $gray;
+    }
+
+    &:hover {
+      border-color: darken($gray-light, 10%);
+    }
+
+    &:focus {
+      border-color: $accent;
+      background: $white;
+    }
+  }
+
+  .form-field-icon {
+    color: $gray;
+  }
+
+  .form-field-hint {
+    color: $gray;
+  }
+
+  .form-field-error-text {
+    color: #ef4444;
+  }
+
+  &.form-field-error .form-field-input {
+    border-color: #ef4444;
+  }
+}
+
+// Dark theme
+.form-field-dark {
+  .form-field-label {
+    color: rgba($white, 0.6);
+  }
+
+  .form-field-required {
+    color: #ef4444;
+  }
+
+  .form-field-input {
+    background: rgba($white, 0.05);
+    border-color: rgba($white, 0.1);
+    color: $white;
+
+    &::placeholder {
+      color: rgba($white, 0.3);
+    }
+
+    &:hover {
+      border-color: rgba($white, 0.2);
+    }
+
+    &:focus {
+      border-color: $accent;
+      background: rgba($white, 0.08);
+    }
+  }
+
+  .form-field-icon {
+    color: rgba($white, 0.4);
+  }
+
+  .form-field-hint {
+    color: rgba($white, 0.4);
+  }
+
+  .form-field-error-text {
+    color: #ef4444;
+  }
+
+  &.form-field-error .form-field-input {
+    border-color: #ef4444;
+  }
+}
+
+// Label
+.form-field-label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+}
+
+.form-field-required {
+  margin-left: 2px;
+}
+
+// Wrapper
+.form-field-wrapper {
+  position: relative;
+}
+
+// Icon
+.form-field-icon {
+  position: absolute;
+  left: $spacing-sm;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+
+  .form-field-textarea + & {
+    top: $spacing-sm;
+    transform: none;
+  }
+}
+
+.form-field-with-icon {
+  .form-field-input {
+    padding-left: 44px;
+  }
+}
+
+// Input
+.form-field-input {
+  width: 100%;
+  padding: 16px 18px;
+  font-family: $font-body;
+  font-size: $font-size-base;
+  border: 1px solid;
+  border-radius: $border-radius-sm;
+  transition: border-color $transition-base, background $transition-base;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Textarea
+.form-field-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+// Select
+.form-field-select {
+  cursor: pointer;
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+
+  .form-field-light & {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  }
+
+  option {
+    background: $dark;
+    color: $white;
+
+    .form-field-light & {
+      background: $white;
+      color: $black;
+    }
+  }
+}
+
+// Hint & Error
+.form-field-hint,
+.form-field-error-text {
+  font-size: $font-size-sm;
+}

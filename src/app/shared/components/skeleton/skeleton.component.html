@@ -1,0 +1,74 @@
+<div 
+  class="skeleton-wrapper"
+  [ngClass]="{
+    'skeleton-dark': dark,
+    'skeleton-light': !dark
+  }"
+>
+  @switch (variant) {
+    @case ('text') {
+      @for (line of lineArray; track line) {
+        <div 
+          class="skeleton skeleton-text"
+          [ngClass]="{ 'skeleton-animated': animated }"
+          [ngStyle]="line === lineArray.length - 1 ? { width: '70%' } : customStyles"
+        ></div>
+      }
+    }
+
+    @case ('heading') {
+      <div 
+        class="skeleton skeleton-heading"
+        [ngClass]="{ 'skeleton-animated': animated }"
+        [ngStyle]="customStyles"
+      ></div>
+    }
+
+    @case ('image') {
+      <div 
+        class="skeleton skeleton-image"
+        [ngClass]="{ 'skeleton-animated': animated }"
+        [ngStyle]="customStyles"
+      ></div>
+    }
+
+    @case ('card') {
+      <div 
+        class="skeleton skeleton-card"
+        [ngClass]="{ 'skeleton-animated': animated }"
+        [ngStyle]="customStyles"
+      >
+        <div class="skeleton skeleton-card-image skeleton-animated"></div>
+        <div class="skeleton-card-content">
+          <div class="skeleton skeleton-text skeleton-animated" style="width: 60%;"></div>
+          <div class="skeleton skeleton-text skeleton-animated" style="width: 100%;"></div>
+          <div class="skeleton skeleton-text skeleton-animated" style="width: 80%;"></div>
+        </div>
+      </div>
+    }
+
+    @case ('avatar') {
+      <div 
+        class="skeleton skeleton-avatar"
+        [ngClass]="{ 'skeleton-animated': animated }"
+        [ngStyle]="customStyles"
+      ></div>
+    }
+
+    @case ('button') {
+      <div 
+        class="skeleton skeleton-button"
+        [ngClass]="{ 'skeleton-animated': animated }"
+        [ngStyle]="customStyles"
+      ></div>
+    }
+
+    @default {
+      <div 
+        class="skeleton"
+        [ngClass]="{ 'skeleton-animated': animated }"
+        [ngStyle]="customStyles"
+      ></div>
+    }
+  }
+</div>

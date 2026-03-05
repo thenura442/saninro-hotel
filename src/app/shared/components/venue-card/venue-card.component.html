@@ -1,0 +1,93 @@
+<article
+  class="venue-card"
+  [ngClass]="{
+    'venue-card-large': variant === 'large',
+    'venue-card-dark': dark,
+    'venue-card-light': !dark
+  }"
+  [appFadeIn]="animated ? 'up' : 'none'"
+>
+  <!-- Image -->
+  <div class="venue-card-image">
+    <img
+      [appLazyLoad]="optimizedImage"
+      [alt]="venue.name"
+    />
+    
+    <div class="venue-card-overlay"></div>
+
+    <!-- Capacity Badge -->
+    @if (venue.capacity) {
+      <div class="venue-card-capacity">
+        <app-icon name="users" size="sm" />
+        <span>Up to {{ venue.capacity }} guests</span>
+      </div>
+    }
+  </div>
+
+  <!-- Content -->
+  <div class="venue-card-content">
+    <header class="venue-card-header">
+      <h3 class="venue-card-title">{{ venue.name }}</h3>
+      
+      @if (venue.tagline) {
+        <p class="venue-card-tagline">{{ venue.tagline }}</p>
+      }
+    </header>
+
+    <p class="venue-card-description">{{ venue.description }}</p>
+
+    <!-- Meta -->
+    <div class="venue-card-meta">
+      @if (venue.area) {
+        <span class="venue-card-meta-item">
+          <app-icon name="expand" size="xs" />
+          {{ venue.area }}
+        </span>
+      }
+    </div>
+
+    <!-- Ideal For -->
+    @if (displayIdealFor.length > 0) {
+      <div class="venue-card-ideal">
+        <span class="venue-card-ideal-label">Ideal for:</span>
+        <div class="venue-card-ideal-tags">
+          @for (item of displayIdealFor; track item) {
+            <span class="venue-card-ideal-tag">{{ item }}</span>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Features -->
+    @if (displayFeatures.length > 0 && variant === 'large') {
+      <ul class="venue-card-features">
+        @for (feature of displayFeatures; track feature) {
+          <li class="venue-card-feature">
+            <app-icon name="check" size="xs" />
+            {{ feature }}
+          </li>
+        }
+      </ul>
+    }
+
+    <!-- Footer -->
+    <footer class="venue-card-footer">
+      @if (venue.priceFrom) {
+        <div class="venue-card-price">
+          <span class="venue-card-price-label">From</span>
+          <span class="venue-card-price-value">${{ venue.priceFrom }}</span>
+        </div>
+      }
+
+      <app-cta-button
+        label="Inquire Now"
+        routerLink="/celebrate"
+        [queryParams]="{ venue: venue.id }"
+        variant="primary"
+        size="sm"
+        icon="arrow-right"
+      />
+    </footer>
+  </div>
+</article>

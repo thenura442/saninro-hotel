@@ -1,0 +1,26 @@
+@use '../../../../../styles/variables' as *;
+
+.section-break {
+  position: relative;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $white;
+}
+
+.section-break-inner {
+  width: 1px;
+  height: 60px;
+  background: $gray-light;
+}
+
+.section-break-text {
+  position: absolute;
+  font-family: $font-accent;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: $gray;
+  background: $white;
+  padding: 0 20px;
+}

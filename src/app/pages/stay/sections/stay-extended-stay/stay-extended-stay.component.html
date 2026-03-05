@@ -1,0 +1,29 @@
+<section class="extended-stay">
+  <div class="extended-stay-inner">
+    <div class="extended-stay-content" appFadeIn="up">
+      <span class="extended-stay-badge">Long Term</span>
+      <h2 class="extended-stay-title">Extended <em>Stay</em></h2>
+      <p class="extended-stay-desc">
+        Visiting family at the hospital? Here for an extended medical treatment? Business in the area? Our weekly and monthly rates make long stays comfortable and affordable. All extended stays include daily housekeeping, breakfast, and pool access.
+      </p>
+
+      <div class="extended-stay-rates">
+        <h4>Extended Stay Rates</h4>
+        @for (rate of rates; track rate.duration) {
+          <div class="rate-row">
+            <span>{{ rate.duration }}</span>
+            <span>{{ rate.discount }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="extended-stay-image" appFadeIn="up" [fadeDelay]="0.2">
+      <img 
+        src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=85" 
+        alt="Extended stay accommodation"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>

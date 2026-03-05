@@ -1,0 +1,26 @@
+<section class="rooftop-experience">
+  <div class="rooftop-glow left"></div>
+  <div class="rooftop-glow right"></div>
+
+  <div class="rooftop-inner">
+    <div class="section-header" appFadeIn="up">
+      <span class="section-label">The Experience</span>
+      <h2 class="section-title">360° Sky <em>Views</em></h2>
+      <p class="section-subtitle">From golden hour sunsets to city lights after dark, every angle tells a different story</p>
+    </div>
+
+    <div class="rooftop-features">
+      @for (feature of features; track feature.title; let i = $index) {
+        <div class="rooftop-feature" appFadeIn="up" [fadeDelay]="i * 0.1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(feature.icon)" />
+            </svg>
+          </div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

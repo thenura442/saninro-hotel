@@ -1,0 +1,24 @@
+<section class="explore">
+  <div class="explore-inner">
+    <div class="explore-header" appFadeIn="up">
+      <h2>Explore <em>Ragama</em></h2>
+      <p>Have a few hours to spare?</p>
+    </div>
+
+    <div class="explore-grid">
+      @for (item of items; track item.title; let i = $index) {
+        <div class="explore-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+          <div class="explore-card-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(item.icon)" />
+            </svg>
+          </div>
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.detail }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,163 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.proximity-hub {
+  padding: 120px 60px;
+  background: $black;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, $accent-glow 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  @include desktop-small {
+    padding: 100px 40px;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.proximity-hub-header {
+  text-align: center;
+  margin-bottom: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.proximity-hub-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $accent-light;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.proximity-hub-title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  color: $white;
+  line-height: 1.2;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+  }
+}
+
+.proximity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: $breakpoint-2xl;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+
+  @include desktop-small {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.proximity-card {
+  background: rgba($white, 0.03);
+  border: 1px solid rgba($white, 0.08);
+  border-radius: 16px;
+  padding: 40px 28px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: $accent-gradient;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: $accent;
+    background: rgba($white, 0.05);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  @include mobile {
+    padding: 30px 24px;
+  }
+}
+
+.proximity-card-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 20px;
+  background: $accent-glow;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 26px;
+    height: 26px;
+    stroke: $accent-light;
+    stroke-width: 1.5;
+    fill: none;
+  }
+}
+
+.proximity-card-distance {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: $white;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.proximity-card-unit {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba($white, 0.4);
+  margin-bottom: 16px;
+}
+
+.proximity-card-name {
+  font-family: $font-heading;
+  font-size: 1rem;
+  color: $white;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.proximity-card-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba($white, 0.5);
+}

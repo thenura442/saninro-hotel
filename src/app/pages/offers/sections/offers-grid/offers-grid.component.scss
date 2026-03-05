@@ -1,0 +1,299 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.offers-section {
+  padding: 80px 60px 140px;
+  background: $off-white;
+
+  @include desktop-small {
+    padding: 60px 40px 100px;
+  }
+
+  @include mobile {
+    padding: 50px $spacing-md 80px;
+  }
+}
+
+.offers-results {
+  max-width: $breakpoint-2xl;
+  margin: 0 auto 40px;
+
+  p {
+    font-size: 0.9rem;
+    color: $gray;
+
+    strong {
+      color: $black;
+      font-weight: 600;
+    }
+
+    .filter-label {
+      color: $accent;
+      font-weight: 500;
+    }
+  }
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: $breakpoint-2xl;
+  margin: 0 auto;
+
+  @include desktop-small {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.offer-card {
+  background: $white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid $gray-light;
+  transition: all 0.4s ease;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba($accent, 0.12);
+    border-color: $accent;
+
+    .offer-card-image img {
+      transform: scale(1.08);
+    }
+  }
+}
+
+.offer-card-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 14px;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 100px;
+  z-index: 2;
+
+  &.hot {
+    background: $accent-gradient;
+    color: $white;
+  }
+
+  &.new {
+    background: $accent-light;
+    color: $white;
+  }
+
+  &.popular {
+    background: $accent-warm;
+    color: $white;
+  }
+
+  &.limited {
+    background: $accent-dark;
+    color: $white;
+  }
+}
+
+.offer-card-image {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+}
+
+.offer-card-category {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  padding: 6px 12px;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba($black, 0.7);
+  color: $white;
+  border-radius: 100px;
+  backdrop-filter: blur(8px);
+}
+
+.offer-card-content {
+  padding: 28px;
+}
+
+.offer-card-name {
+  font-family: $font-heading;
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: $black;
+}
+
+.offer-card-desc {
+  font-size: 0.9rem;
+  color: $gray;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.offer-card-includes {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid $gray-light;
+
+  h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $gray;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  li {
+    font-size: 0.8rem;
+    color: $gray-dark;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    svg {
+      width: 12px;
+      height: 12px;
+      stroke: $accent;
+      stroke-width: 2;
+      fill: none;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.offer-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.offer-card-pricing {
+  display: flex;
+  flex-direction: column;
+}
+
+.offer-card-price {
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  color: $accent-warm;
+}
+
+.offer-card-price-note {
+  font-size: 0.75rem;
+  color: $gray;
+}
+
+.offer-card-original {
+  font-size: 0.85rem;
+  color: $gray;
+  text-decoration: line-through;
+}
+
+.offer-card-cta {
+  padding: 14px 24px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: $black;
+  color: $white;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: $accent-gradient;
+  }
+
+  @include mobile {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+// Empty State
+.offers-empty {
+  max-width: $breakpoint-2xl;
+  margin: 0 auto;
+  text-align: center;
+  padding: 80px 40px;
+  background: $white;
+  border-radius: 20px;
+  border: 2px dashed $gray-light;
+
+  @include mobile {
+    padding: 60px 24px;
+  }
+}
+
+.empty-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  background: rgba($accent, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 40px;
+    height: 40px;
+    stroke: $accent;
+    stroke-width: 1.5;
+    fill: none;
+  }
+}
+
+.offers-empty h3 {
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: $black;
+  margin-bottom: 12px;
+}
+
+.offers-empty p {
+  font-size: 0.95rem;
+  color: $gray;
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
+}

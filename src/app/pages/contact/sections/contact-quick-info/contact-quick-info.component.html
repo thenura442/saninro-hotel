@@ -1,0 +1,30 @@
+<section class="quick-contact">
+  <div class="quick-contact-inner">
+    <div class="quick-contact-header" appFadeIn="up">
+      <span class="quick-contact-label">Get in Touch</span>
+      <h2 class="quick-contact-title">Contact <em>Information</em></h2>
+    </div>
+
+    <div class="quick-contact-grid">
+      @for (card of cards; track card.label; let i = $index) {
+        <div class="quick-contact-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+          <div class="quick-contact-card-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(card.icon)" />
+            </svg>
+          </div>
+          <h3>{{ card.label }}</h3>
+          <p>
+            @if (card.linkType === 'tel' || card.linkType === 'email') {
+              <a [href]="card.link">{{ card.lines[0] }}</a>
+            } @else {
+              @for (line of card.lines; track line; let last = $last) {
+                {{ line }}@if (!last) {<br>}
+              }
+            }
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

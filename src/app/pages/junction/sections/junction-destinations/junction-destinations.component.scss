@@ -1,0 +1,259 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.destinations {
+  padding: 120px 0;
+  background: $dark;
+  position: relative;
+  overflow: hidden;
+
+  @include mobile {
+    padding: 80px 0;
+  }
+}
+
+.destinations-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+
+  &.left {
+    top: -100px;
+    left: -150px;
+    background: $accent;
+    opacity: 0.1;
+  }
+
+  &.right {
+    bottom: -100px;
+    right: -150px;
+    background: $accent-warm;
+    opacity: 0.12;
+  }
+}
+
+.destinations-header {
+  text-align: center;
+  padding: 0 60px;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
+
+  @include desktop-small {
+    padding: 0 40px;
+  }
+
+  @include mobile {
+    padding: 0 $spacing-md;
+  }
+}
+
+.destinations-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $accent-light;
+  margin-bottom: 16px;
+}
+
+.destinations-title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  color: $white;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent-light;
+  }
+}
+
+.destinations-hint {
+  font-size: 0.8rem;
+  color: $gray;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke: $accent-light;
+    animation: dragHint 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes dragHint {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+.destinations-track-wrapper {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  cursor: grab;
+
+  &:active,
+  &.dragging {
+    cursor: grabbing;
+
+    .destinations-track {
+      animation-play-state: paused;
+    }
+  }
+
+  @include desktop-small {
+    padding: 0 40px;
+  }
+
+  @include mobile {
+    padding: 0 $spacing-md;
+  }
+}
+
+.destinations-track {
+  display: flex;
+  gap: 28px;
+  padding: 0 60px;
+  animation: scrollDestinations 45s linear infinite;
+  will-change: transform;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+
+  @include desktop-small {
+    padding: 0;
+  }
+}
+
+@keyframes scrollDestinations {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.destination-card {
+  flex-shrink: 0;
+  width: 340px;
+  background: rgba($white, 0.03);
+  border: 1px solid rgba($white, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+
+  &:hover {
+    border-color: $accent;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba($accent, 0.2);
+
+    .destination-card-image img {
+      transform: scale(1.08);
+    }
+  }
+
+  @include mobile {
+    width: 300px;
+  }
+
+  @media (max-width: 480px) {
+    width: 280px;
+  }
+}
+
+.destination-card-image {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+}
+
+.destination-card-time {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 56px;
+  height: 56px;
+  background: $accent-gradient;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $white;
+  box-shadow: 0 4px 20px $accent-glow;
+}
+
+.destination-card-time-value {
+  font-family: $font-heading;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.destination-card-time-unit {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.destination-card-content {
+  padding: 28px;
+}
+
+.destination-card-name {
+  font-family: $font-heading;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: $white;
+  margin-bottom: 10px;
+}
+
+.destination-card-desc {
+  font-size: 0.9rem;
+  color: $gray;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.destination-card-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $accent-light;
+  padding: 8px 14px;
+  background: $accent-glow;
+  border-radius: 20px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+  }
+}

@@ -1,0 +1,62 @@
+<section class="journey">
+  <div class="journey-header" appFadeIn="up">
+    <h2>The <em>Route</em></h2>
+    <p>Your journey from landing to the hills, visualized</p>
+  </div>
+
+  <div class="timeline" #timeline>
+    <div class="timeline-line"></div>
+    <div class="timeline-line-progress" #timelineProgress></div>
+
+    @for (stop of stops; track stop.stopNumber; let i = $index) {
+      <div 
+        class="timeline-stop" 
+        [class.even]="isEven(i)"
+        appFadeIn="up" 
+        [fadeDelay]="i * 0.15"
+      >
+        @if (!isEven(i)) {
+          <!-- Odd: Content Left, Data Right -->
+          <div class="stop-content">
+            <p class="stop-label">Stop {{ stop.stopNumber }} — {{ stop.label }}</p>
+            <h3 class="stop-title">{{ stop.title }}</h3>
+            <p class="stop-desc">{{ stop.description }}</p>
+          </div>
+          <div 
+            class="stop-node" 
+            [class.active]="isNodeActive(i)"
+            [class.destination]="stop.isDestination"
+          >
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(stop.icon)" />
+            </svg>
+          </div>
+          <div class="stop-data">
+            <p class="stop-time">{{ stop.timeValue }}</p>
+            <p class="stop-unit">{{ stop.timeUnit }}</p>
+          </div>
+        } @else {
+          <!-- Even: Data Left, Content Right -->
+          <div class="stop-data">
+            <p class="stop-time">{{ stop.timeValue }}</p>
+            <p class="stop-unit">{{ stop.timeUnit }}</p>
+          </div>
+          <div 
+            class="stop-node" 
+            [class.active]="isNodeActive(i)"
+            [class.destination]="stop.isDestination"
+          >
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(stop.icon)" />
+            </svg>
+          </div>
+          <div class="stop-content">
+            <p class="stop-label">Stop {{ stop.stopNumber }} — {{ stop.label }}</p>
+            <h3 class="stop-title">{{ stop.title }}</h3>
+            <p class="stop-desc">{{ stop.description }}</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

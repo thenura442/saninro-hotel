@@ -1,0 +1,132 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.faq-section {
+  padding: 120px 60px;
+  background: $white;
+
+  @include tablet {
+    padding: 80px $spacing-lg;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.faq-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.faq-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $accent;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.faq-title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  color: $black;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent;
+  }
+}
+
+.faq-item {
+  border-bottom: 1px solid $mid-gray;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+
+  &:hover h3 {
+    color: $accent;
+  }
+
+  h3 {
+    font-family: $font-heading;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: $black;
+    transition: color 0.3s ease;
+    margin: 0;
+    padding-right: 20px;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+    position: relative;
+    flex-shrink: 0;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background: $accent;
+      transition: transform 0.3s ease;
+    }
+
+    &::before {
+      width: 12px;
+      height: 2px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    &::after {
+      width: 2px;
+      height: 12px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+.faq-item.active {
+  .faq-question .icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .faq-answer {
+    max-height: 200px;
+  }
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.faq-answer-inner {
+  padding-bottom: 24px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: $warm-gray;
+}

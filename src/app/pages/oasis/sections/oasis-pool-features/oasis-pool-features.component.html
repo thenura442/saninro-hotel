@@ -1,0 +1,21 @@
+<section class="pool-features">
+  <div class="section-header" appFadeIn="up">
+    <span class="section-label">The Experience</span>
+    <h2 class="section-title">Everything You <em>Need</em></h2>
+    <p class="section-subtitle">Everything you need for a perfect day by the pool</p>
+  </div>
+
+  <div class="features-grid">
+    @for (feature of features; track feature.title; let i = $index) {
+      <div class="feature-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+        <div class="feature-card-icon">
+          <svg viewBox="0 0 24 24">
+            <path [attr.d]="getIconPath(feature.icon)" />
+          </svg>
+        </div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </div>
+    }
+  </div>
+</section>

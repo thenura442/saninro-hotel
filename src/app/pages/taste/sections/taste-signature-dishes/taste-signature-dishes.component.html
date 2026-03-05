@@ -1,0 +1,32 @@
+<section class="dishes">
+  <div class="dishes-header">
+    <h2 appFadeIn="up">Signature <em>Dishes</em></h2>
+    <div class="dishes-nav">
+      <button (click)="scrollLeft()" aria-label="Scroll left">
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <button (click)="scrollRight()" aria-label="Scroll right">
+        <svg viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="dishes-scroll" #dishesScroll>
+    @for (dish of dishes; track dish.name) {
+      <div class="dish-card">
+        <div class="dish-card-image">
+          <img [src]="dish.image" [alt]="dish.name" loading="lazy" />
+        </div>
+        <div class="dish-card-content">
+          <h3 class="dish-card-name">{{ dish.name }}</h3>
+          <p class="dish-card-desc">{{ dish.description }}</p>
+          <span class="dish-card-price">{{ dish.price }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</section>

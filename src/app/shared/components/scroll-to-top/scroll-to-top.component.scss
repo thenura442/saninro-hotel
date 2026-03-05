@@ -1,0 +1,78 @@
+@use '../../../../styles/variables' as *;
+
+.scroll-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 56px;
+  height: 56px;
+  border: none;
+  background: $black;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 20px rgba($black, 0.3);
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &:hover {
+    background: $accent;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px $accent-glow;
+
+    .arrow-icon {
+      transform: translateY(-2px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.progress-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba($white, 0.1);
+  stroke-width: 2;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: $accent-light;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 125.66; // 2 * PI * 20
+  transition: stroke-dashoffset 0.1s ease;
+}
+
+.arrow-icon {
+  width: 20px;
+  height: 20px;
+  stroke: $white;
+  stroke-width: 2;
+  fill: none;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}

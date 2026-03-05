@@ -1,0 +1,185 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: $black;
+}
+
+// Heights
+.hero-height-full {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.hero-height-large {
+  min-height: 85vh;
+}
+
+.hero-height-medium {
+  min-height: 70vh;
+}
+
+.hero-height-small {
+  min-height: 50vh;
+}
+
+// Background
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%; // Extra height for parallax
+  z-index: 0;
+
+  img,
+  video {
+    @include img-cover;
+    opacity: 0.6;
+  }
+}
+
+.hero-bg-video {
+  video {
+    opacity: 0.5;
+  }
+}
+
+// Overlay
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+// Grain
+.hero-grain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+// Content
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 0 $spacing-xl;
+
+  @include tablet {
+    padding: 0 $spacing-lg;
+  }
+
+  @include mobile {
+    padding: 0 $spacing-md;
+  }
+}
+
+// Alignment
+.hero-align-left {
+  justify-content: flex-start;
+
+  .hero-content {
+    text-align: left;
+  }
+}
+
+.hero-align-center {
+  justify-content: center;
+
+  .hero-content {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+}
+
+.hero-align-right {
+  justify-content: flex-end;
+
+  .hero-content {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .hero-actions {
+    justify-content: flex-end;
+  }
+}
+
+// Title
+.hero-title {
+  @include heading-style;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  color: $white;
+  margin-bottom: $spacing-sm;
+  line-height: 1.05;
+
+  em {
+    @include italic-accent;
+    color: $accent-light;
+  }
+}
+
+// Subtitle
+.hero-subtitle {
+  @include italic-accent;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: $accent-light;
+  margin-bottom: $spacing-md;
+}
+
+// Description
+.hero-description {
+  font-size: $font-size-md;
+  color: rgba($white, 0.7);
+  line-height: $line-height-relaxed;
+  margin-bottom: $spacing-lg;
+  max-width: 500px;
+}
+
+// Actions
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-top: $spacing-lg;
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+// Scroll Indicator
+.hero-scroll {
+  position: absolute;
+  bottom: $spacing-lg;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+
+  @include mobile {
+    bottom: $spacing-md;
+  }
+}
+
+// Badge margin
+app-hero-badge {
+  display: inline-block;
+  margin-bottom: $spacing-md;
+}

@@ -1,0 +1,103 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.refresh {
+  padding: 120px 60px;
+  background: $white;
+
+  @include desktop-small {
+    padding: 100px 40px;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.refresh-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $accent;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.section-title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  margin-bottom: 16px;
+  color: $black;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent;
+  }
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: $gray;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.refresh-list {
+  background: $off-white;
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.refresh-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: $white;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &:hover {
+    transform: translateX(8px);
+    box-shadow: 0 4px 16px rgba($accent, 0.08);
+  }
+}
+
+.refresh-item-info {
+  h3 {
+    font-family: $font-heading;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 4px;
+    color: $black;
+  }
+
+  p {
+    font-size: 0.85rem;
+    color: $gray;
+  }
+}
+
+.refresh-item-price {
+  font-family: $font-heading;
+  font-size: 1.1rem;
+  color: $accent-warm;
+  flex-shrink: 0;
+}

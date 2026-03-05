@@ -1,0 +1,42 @@
+<section class="hero">
+  <div class="hero-bg">
+    <img 
+      src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1920&q=85" 
+      alt="Train connections from Ragama"
+      loading="eager"
+    />
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Gateway to Sri Lanka</div>
+    <h1 class="hero-title">Your Journey Begins in <span>Ragama</span></h1>
+    <p class="hero-subtitle">The Smart Way to Ella</p>
+    <p class="hero-desc">
+      Skip the Colombo traffic. We are the closest luxury stopover to the Ragama Railway Hub—your direct gateway to Kandy, Ella, and Badulla.
+    </p>
+    <a routerLink="/junction" fragment="schedule" class="hero-cta">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      View Train Schedule
+    </a>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-stats">
+    @for (stat of stats; track stat.label) {
+      <div class="hero-stat">
+        <div class="hero-stat-value">{{ stat.value }}</div>
+        <div class="hero-stat-label">{{ stat.label }}</div>
+      </div>
+    }
+  </div>
+</section>

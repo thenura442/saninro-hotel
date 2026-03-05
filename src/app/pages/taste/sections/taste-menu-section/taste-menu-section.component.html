@@ -1,0 +1,41 @@
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <div class="section-header" appFadeIn="up">
+      <span class="section-label">Our Menu</span>
+      <h2 class="section-title">Taste the <em>Sky</em></h2>
+    </div>
+
+    <div class="menu-tabs">
+      @for (category of categories; track category.id) {
+        <button 
+          class="menu-tab" 
+          [class.active]="isActiveTab(category.id)"
+          (click)="setActiveTab(category.id)"
+        >
+          {{ category.label }}
+        </button>
+      }
+    </div>
+
+    <div class="menu-panels">
+      @for (category of categories; track category.id) {
+        <div 
+          class="menu-panel" 
+          [class.active]="isActiveTab(category.id)"
+        >
+          <div class="menu-grid">
+            @for (item of category.items; track item.name) {
+              <div class="menu-item">
+                <div class="menu-item-info">
+                  <h4 class="menu-item-name">{{ item.name }}</h4>
+                  <p class="menu-item-desc">{{ item.description }}</p>
+                </div>
+                <span class="menu-item-price">{{ item.price }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

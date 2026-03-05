@@ -1,0 +1,53 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-wider;
+  text-transform: uppercase;
+  border-radius: $border-radius-full;
+  color: $white;
+
+  &-icon {
+    flex-shrink: 0;
+  }
+
+  &-text {
+    white-space: nowrap;
+  }
+}
+
+// Variants
+.hero-badge-gradient {
+  background: $accent-gradient;
+  box-shadow: 0 0 40px $accent-glow;
+}
+
+.hero-badge-outline {
+  background: transparent;
+  border: 1px solid rgba($white, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.hero-badge-solid {
+  background: $accent;
+}
+
+// Pulse animation
+.hero-badge-pulse {
+  animation: badgePulse 3s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    box-shadow: 0 0 20px $accent-glow;
+  }
+  50% {
+    box-shadow: 0 0 40px rgba($accent, 0.4);
+  }
+}

@@ -1,0 +1,99 @@
+<section 
+  class="hero"
+  [ngClass]="[heightClass, 'hero-align-' + contentAlign]"
+>
+  <!-- Background Image -->
+  @if (backgroundImage) {
+    <div 
+      class="hero-bg"
+      [appParallax]="parallax ? 0.2 : 0"
+      [parallaxDisableOnMobile]="true"
+    >
+      <img 
+        [src]="optimizedBgImage" 
+        [alt]="title"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  }
+
+  <!-- Background Video -->
+  @if (backgroundVideo && isBrowser) {
+    <div class="hero-bg hero-bg-video">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        [src]="backgroundVideo"
+      ></video>
+    </div>
+  }
+
+  <!-- Overlay -->
+  <div class="hero-overlay" [ngStyle]="overlayStyle"></div>
+
+  <!-- Grain Texture -->
+  @if (grain) {
+    <div class="hero-grain"></div>
+  }
+
+  <!-- Content -->
+  <div 
+    class="hero-content"
+    #heroContent
+    [style.maxWidth]="contentMaxWidth"
+  >
+    @if (badge) {
+      <app-hero-badge
+        [text]="badge"
+        [icon]="badgeIcon"
+        class="hero-animate"
+      />
+    }
+
+    <h1 
+      class="hero-title hero-animate"
+      [innerHTML]="title"
+    ></h1>
+
+    @if (subtitle) {
+      <p class="hero-subtitle hero-animate">{{ subtitle }}</p>
+    }
+
+    @if (description) {
+      <p class="hero-description hero-animate">{{ description }}</p>
+    }
+
+    @if (ctaLabel || secondaryCtaLabel) {
+      <div class="hero-actions hero-animate">
+        @if (ctaLabel) {
+          <app-cta-button
+            [label]="ctaLabel"
+            [routerLink]="ctaLink"
+            [icon]="ctaIcon"
+            variant="primary"
+            size="lg"
+          />
+        }
+
+        @if (secondaryCtaLabel) {
+          <app-cta-button
+            [label]="secondaryCtaLabel"
+            [routerLink]="secondaryCtaLink"
+            variant="outline-light"
+            size="lg"
+          />
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Scroll Indicator -->
+  @if (showScrollIndicator) {
+    <div class="hero-scroll">
+      <app-scroll-indicator />
+    </div>
+  }
+</section>

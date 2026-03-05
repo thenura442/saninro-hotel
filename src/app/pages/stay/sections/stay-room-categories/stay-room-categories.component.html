@@ -1,0 +1,66 @@
+<section class="room-categories">
+  <div class="room-categories-header" appFadeIn="up">
+    <span class="room-categories-label">Choose Your Space</span>
+    <h2 class="room-categories-title">Four ways to <em>rest</em></h2>
+  </div>
+
+  <!-- Featured Room - Penthouse Suite -->
+  <div class="featured-room" appFadeIn="up" [fadeDelay]="0.1">
+    <div class="featured-room-image">
+      <img [src]="featuredRoom.image" [alt]="featuredRoom.name" loading="lazy" />
+      <span class="featured-room-badge">{{ featuredRoom.badge }}</span>
+    </div>
+    <div class="featured-room-content">
+      <h3 class="featured-room-name">{{ featuredRoom.name }}</h3>
+      <p class="featured-room-tagline">{{ featuredRoom.tagline }}</p>
+      <p class="featured-room-desc">{{ featuredRoom.description }}</p>
+      <div class="featured-room-amenities">
+        @for (amenity of featuredRoom.amenities; track amenity) {
+          <span class="amenity-tag">{{ amenity }}</span>
+        }
+      </div>
+      <div class="featured-room-footer">
+        <div class="featured-room-price">
+          <span class="featured-room-price-value">{{ featuredRoom.price }}</span>
+          <span class="featured-room-price-note">{{ featuredRoom.priceNote }}</span>
+        </div>
+        <a routerLink="/contact" class="featured-room-cta">Book This Suite →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Room Grid -->
+  <div class="room-grid">
+    @for (room of rooms; track room.name; let i = $index) {
+      <div class="room-card" appFadeIn="up" [fadeDelay]="0.1 + (i * 0.1)">
+        <div class="room-card-image">
+          <img [src]="room.image" [alt]="room.name" loading="lazy" />
+          @if (room.tag) {
+            <span class="room-card-tag">{{ room.tag }}</span>
+          }
+        </div>
+        <div class="room-card-content">
+          <h3 class="room-card-name">{{ room.name }}</h3>
+          <p class="room-card-tagline">{{ room.tagline }}</p>
+          <p class="room-card-desc">{{ room.description }}</p>
+          <div class="room-card-footer">
+            <div class="room-card-details">
+              <div class="room-card-detail">
+                <strong>{{ room.area }}</strong>
+                Area
+              </div>
+              <div class="room-card-detail">
+                <strong>{{ room.bed }}</strong>
+                Bed
+              </div>
+            </div>
+            <div class="room-card-price">
+              <span class="room-card-price-value">{{ room.price }}</span>
+              <span class="room-card-price-note">/ night</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

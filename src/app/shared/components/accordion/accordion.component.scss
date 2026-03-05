@@ -1,0 +1,122 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+// Light theme
+.accordion-light {
+  .accordion-item {
+    background: $white;
+    border: 1px solid $gray-light;
+
+    &:hover {
+      border-color: $accent;
+    }
+
+    &-open {
+      border-color: $accent;
+    }
+  }
+
+  .accordion-question {
+    color: $black;
+  }
+
+  .accordion-icon {
+    color: $gray;
+  }
+
+  .accordion-answer {
+    color: $gray;
+  }
+}
+
+// Dark theme
+.accordion-dark {
+  .accordion-item {
+    @include card-dark;
+
+    &:hover {
+      border-color: rgba($accent-light, 0.3);
+    }
+
+    &-open {
+      border-color: $accent;
+    }
+  }
+
+  .accordion-question {
+    color: $white;
+  }
+
+  .accordion-icon {
+    color: rgba($white, 0.5);
+  }
+
+  .accordion-answer {
+    color: rgba($white, 0.6);
+  }
+}
+
+// Item
+.accordion-item {
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  transition: border-color $transition-base;
+}
+
+// Header
+.accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.accordion-question {
+  @include heading-style;
+  font-size: $font-size-lg;
+  flex: 1;
+}
+
+.accordion-icon {
+  flex-shrink: 0;
+  transition: transform $transition-base;
+
+  .accordion-item-open & {
+    transform: rotate(180deg);
+  }
+}
+
+// Content
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows $transition-base;
+
+  .accordion-item-open & {
+    grid-template-rows: 1fr;
+  }
+}
+
+.accordion-answer {
+  overflow: hidden;
+  padding: 0 $spacing-md;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  transition: padding $transition-base;
+
+  .accordion-item-open & {
+    padding: 0 $spacing-md $spacing-md;
+  }
+}

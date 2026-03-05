@@ -1,0 +1,46 @@
+<section class="destinations">
+  <div class="destinations-glow left"></div>
+  <div class="destinations-glow right"></div>
+
+  <div class="destinations-header" appFadeIn="up">
+    <p class="destinations-label">Popular Destinations</p>
+    <h2 class="destinations-title">Where Will <em>You</em> Go?</h2>
+    <p class="destinations-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+      Drag to explore destinations
+    </p>
+  </div>
+
+  <div 
+    class="destinations-track-wrapper" 
+    [class.dragging]="isDraggingState()"
+    #destinationsWrapper
+  >
+    <div class="destinations-track" #track>
+      @for (destination of allDestinations; track $index) {
+        <div class="destination-card">
+          <div class="destination-card-image">
+            <img [src]="destination.image" [alt]="destination.name" loading="lazy" />
+            <div class="destination-card-time">
+              <span class="destination-card-time-value">{{ destination.timeValue }}</span>
+              <span class="destination-card-time-unit">{{ destination.timeUnit }}</span>
+            </div>
+          </div>
+          <div class="destination-card-content">
+            <h3 class="destination-card-name">{{ destination.name }}</h3>
+            <p class="destination-card-desc">{{ destination.description }}</p>
+            <div class="destination-card-route">
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="3" width="16" height="18" rx="2"/>
+                <line x1="4" y1="9" x2="20" y2="9"/>
+              </svg>
+              {{ destination.route }}
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

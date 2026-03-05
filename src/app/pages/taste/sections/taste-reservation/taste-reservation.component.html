@@ -1,0 +1,105 @@
+<section class="reservation" id="reserve">
+  <div class="reservation-glow left"></div>
+  <div class="reservation-glow right"></div>
+
+  <div class="reservation-inner">
+    <div class="reservation-content" appFadeIn="up">
+      <h2>Reserve Your <em>Table</em></h2>
+      <p>Secure your spot at Cloud 7. For groups larger than 10 or private events, please contact us directly.</p>
+      
+      <div class="reservation-info">
+        @for (item of infoItems; track item.title) {
+          <div class="reservation-info-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24">
+                <path [attr.d]="getIconPath(item.icon)" />
+              </svg>
+            </div>
+            <div>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.detail }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <form class="reservation-form" (ngSubmit)="onSubmit()" appFadeIn="up" [fadeDelay]="0.2">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input 
+            type="date" 
+            id="date"
+            [(ngModel)]="formData.date"
+            name="date"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="timeSlot">Time Slot</label>
+          <select 
+            id="timeSlot"
+            [(ngModel)]="formData.timeSlot"
+            name="timeSlot"
+            required
+          >
+            <option value="">Select time</option>
+            @for (slot of timeSlots; track slot.value) {
+              <option [value]="slot.value">{{ slot.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="guests">Number of Guests</label>
+          <select 
+            id="guests"
+            [(ngModel)]="formData.guests"
+            name="guests"
+            required
+          >
+            <option value="">Select guests</option>
+            @for (option of guestOptions; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input 
+            type="tel" 
+            id="phone"
+            [(ngModel)]="formData.phone"
+            name="phone"
+            placeholder="+94 7X XXX XXXX"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="specialRequests">Special Requests (Optional)</label>
+          <input 
+            type="text" 
+            id="specialRequests"
+            [(ngModel)]="formData.specialRequests"
+            name="specialRequests"
+            placeholder="Birthday, anniversary, dietary requirements..."
+          />
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        class="form-submit"
+        [disabled]="isSubmitting()"
+      >
+        {{ isSubmitting() ? 'Submitting...' : 'Confirm Reservation' }}
+      </button>
+    </form>
+  </div>
+</section>

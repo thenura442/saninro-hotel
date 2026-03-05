@@ -1,0 +1,44 @@
+@if (isOpen) {
+  <div class="mobile-menu-overlay" (click)="onOverlayClick($event)">
+    <div class="mobile-menu-drawer">
+      <div class="mobile-menu-header">
+        <span class="mobile-menu-logo">Saninro</span>
+        <button class="mobile-menu-close" (click)="onClose()" aria-label="Close menu">
+          <svg viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-menu-nav">
+        @for (link of navLinks; track link.path; let i = $index) {
+          <a 
+            [routerLink]="link.path" 
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            class="mobile-menu-link"
+            (click)="onLinkClick()"
+          >
+            <span class="mobile-menu-link-number">0{{ i + 1 }}</span>
+            <span class="mobile-menu-link-text">{{ link.label }}</span>
+          </a>
+        }
+      </nav>
+
+      <div class="mobile-menu-footer">
+        <div class="mobile-menu-contact">
+          <a [href]="getPhoneLink()">{{ contactInfo.phone }}</a>
+          <a [href]="getEmailLink()">{{ contactInfo.email }}</a>
+          <span>{{ contactInfo.address }}</span>
+        </div>
+
+        <div class="mobile-menu-social">
+          @for (social of socialLinks; track social.label) {
+            <a [href]="social.url" target="_blank" rel="noopener">{{ social.label }}</a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,18 @@
+<section class="testimonial">
+  <div class="testimonial-inner">
+    <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+    <p class="testimonial-text" appFadeIn="up">{{ testimonial.text }}</p>
+    <div class="testimonial-author" appFadeIn="up" [fadeDelay]="0.15">
+      <img 
+        [src]="testimonial.authorImage" 
+        [alt]="testimonial.authorName" 
+        class="author-img"
+        loading="lazy"
+      />
+      <div class="author-info">
+        <p class="author-name">{{ testimonial.authorName }}</p>
+        <p class="author-location">{{ testimonial.authorLocation }}</p>
+      </div>
+    </div>
+  </div>
+</section>

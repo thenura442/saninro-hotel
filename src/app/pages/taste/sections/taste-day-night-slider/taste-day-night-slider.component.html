@@ -1,0 +1,50 @@
+<section class="day-night">
+  <div class="day-night-inner">
+    <div class="day-night-header" appFadeIn="up">
+      <h2>From Sunset to <em>Starlight</em></h2>
+      <p>Drag to see the transformation</p>
+    </div>
+
+    <div 
+      class="day-night-container" 
+      #container
+    >
+      <!-- Night Image (Background) -->
+      <div class="day-night-image night">
+        <img 
+          src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1200&q=85" 
+          alt="Cloud 7 at night"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- Day Image (Clipped) -->
+      <div 
+        class="day-night-image day" 
+        #dayImage
+        [style.clipPath]="dayClipPath"
+      >
+        <img 
+          src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=1200&q=85" 
+          alt="Cloud 7 at sunset"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- Slider Handle -->
+      <div 
+        class="day-night-slider" 
+        #slider
+        [style.left]="sliderLeft"
+        (mousedown)="onMouseDown()"
+        (touchstart)="onTouchStart()"
+      ></div>
+
+      <!-- Labels -->
+      <div class="day-night-labels">
+        <span class="day-night-label">Sunset</span>
+        <span class="day-night-label">Night</span>
+      </div>
+    </div>
+  </div>
+</section>

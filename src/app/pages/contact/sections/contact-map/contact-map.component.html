@@ -1,0 +1,50 @@
+<section class="map-section">
+  <div class="section-header" appFadeIn="up">
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">Our <em>Location</em></h2>
+  </div>
+
+  <div class="map-container">
+    <div class="map-wrapper">
+      <a 
+        [href]="getGoogleMapsUrl()" 
+        target="_blank" 
+        rel="noopener" 
+        class="map-fallback"
+      >
+        <div class="map-fallback-content">
+          <div class="map-fallback-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3>Loading Map...</h3>
+          <p>Click to open in Google Maps</p>
+        </div>
+      </a>
+      <div id="map"></div>
+    </div>
+
+    <div class="map-sidebar" appFadeIn="up" [fadeDelay]="0.2">
+      <h3 class="map-sidebar-title">Nearby Landmarks</h3>
+      <ul class="map-location-list">
+        @for (location of locations; track location.title; let i = $index) {
+          <li 
+            class="map-location-item" 
+            [class.active]="isActive(i)"
+            (click)="onLocationClick(i)"
+          >
+            <span class="map-location-marker" [ngClass]="location.type">
+              {{ location.marker }}
+            </span>
+            <div class="map-location-info">
+              <h4>{{ location.title }}</h4>
+              <span>{{ location.description }}</span>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.pool-info {
+  padding: 80px 60px;
+  background: $dark;
+
+  @include desktop-small {
+    padding: 60px 40px;
+  }
+
+  @include mobile {
+    padding: 50px $spacing-md;
+  }
+}
+
+.pool-info-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  text-align: center;
+
+  @include desktop-small {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.pool-info-item {
+  h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $accent-light;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: $white;
+    line-height: 1.6;
+
+    a {
+      color: $white;
+      text-decoration: none;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $accent-light;
+      }
+    }
+  }
+}

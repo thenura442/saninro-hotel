@@ -1,0 +1,124 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.first-bar-section {
+  padding: 100px 60px 140px;
+  background: $dark;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  @include desktop-small {
+    padding: 80px 40px;
+  }
+
+  @include mobile {
+    padding: 60px $spacing-md;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, $accent-glow 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.first-bar-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.first-bar-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 28px;
+  background: $accent-gradient;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 60px $accent-glow;
+
+  svg {
+    width: 36px;
+    height: 36px;
+    stroke: $white;
+    stroke-width: 1.5;
+    fill: none;
+  }
+}
+
+.first-bar-title {
+  font-family: $font-heading;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  margin-bottom: 20px;
+  color: $white;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent-light;
+  }
+}
+
+.first-bar-desc {
+  font-size: 1rem;
+  color: rgba($white, 0.6);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.first-bar-highlights {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 32px;
+
+  @include desktop-small {
+    gap: 24px;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+}
+
+.first-bar-highlight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.first-bar-highlight-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba($accent-warm, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke: $accent-warm;
+    stroke-width: 1.5;
+    fill: none;
+  }
+}
+
+.first-bar-highlight span {
+  font-size: 0.9rem;
+  color: rgba($white, 0.8);
+}

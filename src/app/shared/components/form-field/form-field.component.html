@@ -1,0 +1,91 @@
+<div 
+  class="form-field"
+  [ngClass]="{
+    'form-field-dark': dark,
+    'form-field-light': !dark,
+    'form-field-error': hasError,
+    'form-field-disabled': disabled,
+    'form-field-with-icon': icon
+  }"
+>
+  @if (label) {
+    <label [for]="inputId" class="form-field-label">
+      {{ label }}
+      @if (required) {
+        <span class="form-field-required">*</span>
+      }
+    </label>
+  }
+
+  <div class="form-field-wrapper">
+    @if (icon) {
+      <span class="form-field-icon">
+        <app-icon [name]="icon" size="sm" />
+      </span>
+    }
+
+    @switch (type) {
+      @case ('textarea') {
+        <textarea
+          [id]="inputId"
+          [name]="name"
+          [placeholder]="placeholder"
+          [required]="required"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [rows]="rows"
+          [value]="value"
+          (input)="onInput($event)"
+          (blur)="onBlur()"
+          class="form-field-input form-field-textarea"
+        ></textarea>
+      }
+
+      @case ('select') {
+        <select
+          [id]="inputId"
+          [name]="name"
+          [required]="required"
+          [disabled]="disabled"
+          [value]="value"
+          (change)="onInput($event)"
+          (blur)="onBlur()"
+          class="form-field-input form-field-select"
+        >
+          @if (placeholder) {
+            <option value="" disabled selected>{{ placeholder }}</option>
+          }
+          @for (option of options; track option.value) {
+            <option [value]="option.value" [disabled]="option.disabled">
+              {{ option.label }}
+            </option>
+          }
+        </select>
+      }
+
+      @default {
+        <input
+          [type]="type"
+          [id]="inputId"
+          [name]="name"
+          [placeholder]="placeholder"
+          [required]="required"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [min]="min"
+          [max]="max"
+          [value]="value"
+          (input)="onInput($event)"
+          (blur)="onBlur()"
+          class="form-field-input"
+        />
+      }
+    }
+  </div>
+
+  @if (hasError) {
+    <span class="form-field-error-text">{{ error }}</span>
+  } @else if (hint) {
+    <span class="form-field-hint">{{ hint }}</span>
+  }
+</div>

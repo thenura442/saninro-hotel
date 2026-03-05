@@ -1,0 +1,166 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.highlights {
+  padding: 120px 60px;
+  background: $white;
+
+  @include desktop-small {
+    padding: 100px 40px;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.highlights-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.highlights-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $accent;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.highlights-title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  color: $black;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent;
+  }
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: $breakpoint-2xl;
+  margin: 0 auto;
+
+  @include desktop-small {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.highlight-card {
+  background: $off-white;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+  border: 1px solid $gray-light;
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 40px 80px rgba($accent, 0.1);
+    border-color: $accent;
+
+    .highlight-card-image img {
+      transform: scale(1.08);
+    }
+  }
+}
+
+.highlight-card-image {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.highlight-card-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: $accent-gradient;
+  color: $white;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-weight: 600;
+}
+
+.highlight-card-content {
+  padding: 32px;
+}
+
+.highlight-card-title {
+  font-family: $font-heading;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: $black;
+  font-weight: 400;
+}
+
+.highlight-card-desc {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: $gray;
+  margin-bottom: 20px;
+}
+
+.highlight-card-link {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $accent;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    gap: 14px;
+    color: $accent-dark;
+  }
+}
+
+// Curved section transition
+.section-curve {
+  position: relative;
+  height: 80px;
+  margin-top: -1px;
+  overflow: hidden;
+  background: $black;
+
+  svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    fill: $white;
+  }
+}

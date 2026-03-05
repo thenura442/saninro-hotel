@@ -1,0 +1,55 @@
+@if (lightboxService.isOpen()) {
+  <div class="lightbox-overlay" (click)="onOverlayClick($event)">
+    <button class="lightbox-close" (click)="close()" aria-label="Close lightbox">
+      <svg viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <div class="lightbox-content">
+      @if (getCurrentImage(); as image) {
+        <div class="lightbox-image-container">
+          <img 
+            class="lightbox-image" 
+            [src]="image.src" 
+            [alt]="image.alt || 'Gallery image'"
+          />
+        </div>
+        
+        @if (image.caption) {
+          <p class="lightbox-caption">{{ image.caption }}</p>
+        }
+      }
+    </div>
+
+    @if (lightboxService.images().length > 1) {
+      <button class="lightbox-nav lightbox-nav--prev" (click)="previous()" aria-label="Previous image">
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <button class="lightbox-nav lightbox-nav--next" (click)="next()" aria-label="Next image">
+        <svg viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+
+      <div class="lightbox-thumbnails">
+        @for (image of lightboxService.images(); track image.src; let i = $index) {
+          <button 
+            class="lightbox-thumbnail"
+            [class.active]="i === lightboxService.currentIndex()"
+            (click)="goTo(i)"
+          >
+            <img [src]="image.src" [alt]="image.alt || 'Thumbnail'" />
+          </button>
+        }
+      </div>
+
+      <div class="lightbox-counter">
+        {{ lightboxService.currentIndex() + 1 }} / {{ lightboxService.images().length }}
+      </div>
+    }
+  </div>
+}

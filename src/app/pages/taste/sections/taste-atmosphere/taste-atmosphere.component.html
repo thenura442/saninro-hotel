@@ -1,0 +1,22 @@
+<section class="atmosphere">
+  <div class="atmosphere-inner">
+    <div class="section-header" appFadeIn="up">
+      <span class="section-label">The Vibe</span>
+      <h2 class="section-title">The <em>Atmosphere</em></h2>
+    </div>
+
+    <div class="atmosphere-grid">
+      @for (card of cards; track card.title; let i = $index) {
+        <div class="atmosphere-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+          <div class="atmosphere-card-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(card.icon)" />
+            </svg>
+          </div>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

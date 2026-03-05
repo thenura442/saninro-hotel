@@ -1,0 +1,140 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.newsletter {
+  padding: 120px 60px;
+  background: $white;
+
+  @include desktop-small {
+    padding: 100px 40px;
+  }
+
+  @include mobile {
+    padding: 80px $spacing-md;
+  }
+}
+
+.newsletter-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $accent;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.section-title {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  margin-bottom: 16px;
+  color: $black;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent;
+  }
+}
+
+.newsletter-desc {
+  font-size: 1rem;
+  color: $gray;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+
+  @include mobile {
+    flex-direction: column;
+  }
+
+  input {
+    flex: 1;
+    padding: 18px 24px;
+    font-size: 1rem;
+    font-family: $font-body;
+    border: 1px solid $gray-light;
+    border-radius: 4px;
+    background: $off-white;
+    color: $black;
+    transition: border-color 0.3s ease;
+
+    &::placeholder {
+      color: $gray;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $accent;
+    }
+  }
+
+  button {
+    padding: 18px 32px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: $accent-gradient;
+    color: $white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: $font-body;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+      background: $accent-gradient-hover;
+      box-shadow: 0 4px 20px $accent-glow;
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.newsletter-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 32px;
+  background: rgba($accent, 0.1);
+  border-radius: 8px;
+  max-width: 500px;
+  margin: 0 auto;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    stroke: $accent;
+    stroke-width: 2;
+    fill: none;
+  }
+
+  span {
+    font-size: 1rem;
+    color: $accent;
+    font-weight: 500;
+  }
+}
+
+.newsletter-note {
+  font-size: 0.8rem;
+  color: $gray;
+  margin-top: 16px;
+}

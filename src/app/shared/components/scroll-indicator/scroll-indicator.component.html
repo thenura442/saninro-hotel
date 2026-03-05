@@ -1,0 +1,31 @@
+<div 
+  class="scroll-indicator"
+  [ngClass]="{
+    'scroll-indicator-light': light,
+    'scroll-indicator-dark': !light
+  }"
+>
+  <span class="scroll-indicator-text">{{ text }}</span>
+  
+  @switch (variant) {
+    @case ('line') {
+      <div class="scroll-indicator-line">
+        <div class="scroll-indicator-line-inner"></div>
+      </div>
+    }
+
+    @case ('mouse') {
+      <div class="scroll-indicator-mouse">
+        <div class="scroll-indicator-mouse-wheel"></div>
+      </div>
+    }
+
+    @case ('arrow') {
+      <div class="scroll-indicator-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 5v14M19 12l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    }
+  }
+</div>

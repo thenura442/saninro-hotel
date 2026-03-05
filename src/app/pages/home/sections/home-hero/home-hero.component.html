@@ -1,0 +1,50 @@
+<section class="hero">
+  <div class="hero-image-wrap">
+    <img 
+      src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&q=85" 
+      alt="Saninro Hotel Ragama - Best hotel near Ragama Railway Station" 
+      class="hero-image"
+      loading="eager"
+    />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <!-- Proximity Badges -->
+  <div class="hero-badges">
+    @for (badge of badges; track badge.label) {
+      <div class="hero-badge">
+        <div class="hero-badge-icon">
+          <svg viewBox="0 0 24 24">
+            <path [attr.d]="getIconPath(badge.icon)" />
+          </svg>
+        </div>
+        <div class="hero-badge-text">
+          <div class="hero-badge-distance">{{ badge.distance }}</div>
+          <div class="hero-badge-label">{{ badge.label }}</div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-main">
+      <p class="hero-location">Ragama, Sri Lanka</p>
+      <h1 class="hero-title">Where the <em>journey</em> begins</h1>
+      <p class="hero-desc">
+        A transit hotel reimagined. Five minutes from the railway, forty from the airport, worlds away from ordinary.
+      </p>
+    </div>
+    <div class="hero-side">
+      <div class="hero-rating">
+        <div class="hero-rating-stars">★★★★★</div>
+        <span class="hero-rating-text">4.8 TripAdvisor</span>
+      </div>
+      <a routerLink="/stay" class="hero-cta">Reserve a Room</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>

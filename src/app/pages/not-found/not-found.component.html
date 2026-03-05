@@ -1,0 +1,68 @@
+<section class="not-found">
+  <!-- Decorative Elements -->
+  <div class="not-found-decorations">
+    <div class="floating-element floating-element--1"></div>
+    <div class="floating-element floating-element--2"></div>
+    <div class="floating-element floating-element--3"></div>
+    <div class="glow glow--left"></div>
+    <div class="glow glow--right"></div>
+  </div>
+
+  <div class="not-found-content">
+    <div class="not-found-main">
+      <div class="not-found-code">
+        <span class="code-digit">4</span>
+        <span class="code-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4l2 2" />
+          </svg>
+        </span>
+        <span class="code-digit">4</span>
+      </div>
+
+      <h1 class="not-found-title">Page Not Found</h1>
+      
+      <p class="not-found-desc">
+        The page you're looking for seems to have wandered off. Perhaps it caught the early train to Ella? 
+        Let's get you back on track.
+      </p>
+
+      <div class="not-found-cta">
+        <a routerLink="/" class="cta-btn cta-btn--primary">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          Back to Home
+        </a>
+        <a routerLink="/contact" class="cta-btn cta-btn--secondary">
+          Need Help?
+        </a>
+      </div>
+    </div>
+
+    <div class="not-found-links">
+      <h2 class="links-title">Quick Links</h2>
+      <div class="quick-links-grid">
+        @for (link of quickLinks; track link.path) {
+          <a [routerLink]="link.path" class="quick-link-card">
+            <span class="quick-link-label">{{ link.label }}</span>
+            <span class="quick-link-desc">{{ link.description }}</span>
+            <span class="quick-link-arrow">
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Tagline -->
+  <div class="not-found-footer">
+    <p>Lost? Our concierge is available 24/7 at <a href="tel:+94112958888">+94 11 295 8888</a></p>
+  </div>
+</section>

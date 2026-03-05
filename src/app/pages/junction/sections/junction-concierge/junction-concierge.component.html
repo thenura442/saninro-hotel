@@ -1,0 +1,22 @@
+<section class="concierge">
+  <div class="concierge-inner">
+    <div class="concierge-header" appFadeIn="up">
+      <h2>We Handle The <em>Logistics</em></h2>
+    </div>
+
+    <div class="concierge-grid">
+      @for (service of services; track service.title; let i = $index) {
+        <div class="concierge-card" appFadeIn="up" [fadeDelay]="i * 0.15">
+          <div class="concierge-card-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(service.icon)" />
+            </svg>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <span class="concierge-card-tag">{{ service.tag }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

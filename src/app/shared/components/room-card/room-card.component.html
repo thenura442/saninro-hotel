@@ -1,0 +1,94 @@
+<article
+  class="room-card"
+  [ngClass]="{
+    'room-card-horizontal': variant === 'horizontal',
+    'room-card-featured': variant === 'featured',
+    'room-card-dark': dark,
+    'room-card-light': !dark
+  }"
+  [appFadeIn]="animated ? 'up' : 'none'"
+>
+  <!-- Image -->
+  <div class="room-card-image">
+    <img
+      [appLazyLoad]="optimizedImage"
+      [lazyPlaceholder]="placeholderImage"
+      [alt]="room.name"
+    />
+    
+    @if (room.featured) {
+      <span class="room-card-badge">Featured</span>
+    }
+  </div>
+
+  <!-- Content -->
+  <div class="room-card-content">
+    <header class="room-card-header">
+      <h3 class="room-card-title">{{ room.name }}</h3>
+      
+      @if (room.tagline) {
+        <p class="room-card-tagline">{{ room.tagline }}</p>
+      }
+    </header>
+
+    <p class="room-card-description">{{ room.description }}</p>
+
+    <!-- Meta Info -->
+    <div class="room-card-meta">
+      @if (room.size) {
+        <span class="room-card-meta-item">
+          <app-icon name="expand" size="xs" />
+          {{ room.size }}
+        </span>
+      }
+      
+      @if (room.maxGuests) {
+        <span class="room-card-meta-item">
+          <app-icon name="users" size="xs" />
+          {{ room.maxGuests }} Guests
+        </span>
+      }
+      
+      @if (room.bedType) {
+        <span class="room-card-meta-item">
+          <app-icon name="bed" size="xs" />
+          {{ room.bedType }}
+        </span>
+      }
+    </div>
+
+    <!-- Amenities -->
+    @if (showAmenities && displayedAmenities.length > 0) {
+      <div class="room-card-amenities">
+        @for (amenity of displayedAmenities; track amenity.label) {
+          <span class="room-card-amenity" [title]="amenity.label">
+            <app-icon [name]="amenity.icon" size="sm" />
+          </span>
+        }
+      </div>
+    }
+
+    <!-- Footer -->
+    <footer class="room-card-footer">
+      @if (showPrice) {
+        <div class="room-card-price">
+          <span class="room-card-price-value">
+            ${{ room.price }}
+          </span>
+          <span class="room-card-price-unit">
+            / {{ room.priceUnit || 'night' }}
+          </span>
+        </div>
+      }
+
+      <app-cta-button
+        label="View Details"
+        [routerLink]="['/stay']"
+        [queryParams]="{ room: room.id }"
+        variant="text"
+        icon="arrow-right"
+        [magnetic]="false"
+      />
+    </footer>
+  </div>
+</article>

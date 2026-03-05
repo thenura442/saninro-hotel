@@ -1,0 +1,32 @@
+<section class="offers-preview">
+  <div class="offers-preview-header" appFadeIn="up">
+    <h2 class="offers-preview-title">Special <em>Offers</em></h2>
+    <a routerLink="/offers" class="offers-preview-link">View all offers →</a>
+  </div>
+
+  <div class="offers-grid">
+    @for (offer of offers; track offer.title; let i = $index) {
+      <div class="offer-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+        <div class="offer-card-image">
+          <img [src]="offer.image" [alt]="offer.title" loading="lazy" />
+          <span class="offer-card-tag">{{ offer.tag }}</span>
+        </div>
+        <div class="offer-card-content">
+          <h3 class="offer-card-title">{{ offer.title }}</h3>
+          <p class="offer-card-desc">{{ offer.description }}</p>
+          <div class="offer-card-price">
+            <span class="offer-card-price-value">{{ offer.priceValue }}</span>
+            <span class="offer-card-price-note">{{ offer.priceNote }}</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Upward curve transition -->
+<div class="section-curve-up">
+  <svg viewBox="0 0 1440 50" preserveAspectRatio="none">
+    <path d="M0,50 C480,0 960,0 1440,50 L1440,50 L0,50 Z"></path>
+  </svg>
+</div>

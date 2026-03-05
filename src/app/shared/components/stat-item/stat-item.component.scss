@@ -1,0 +1,107 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.stat-item {
+  padding: $spacing-md;
+}
+
+// Alignment
+.stat-item-left {
+  text-align: left;
+}
+
+.stat-item-center {
+  text-align: center;
+}
+
+.stat-item-right {
+  text-align: right;
+}
+
+// Light theme
+.stat-item-light {
+  .stat-value {
+    color: $black;
+  }
+
+  .stat-prefix,
+  .stat-suffix {
+    color: $accent;
+  }
+
+  .stat-label {
+    color: $gray-dark;
+  }
+
+  .stat-description {
+    color: $gray;
+  }
+}
+
+// Dark theme
+.stat-item-dark {
+  .stat-value {
+    color: $white;
+  }
+
+  .stat-prefix,
+  .stat-suffix {
+    color: $accent-light;
+  }
+
+  .stat-label {
+    color: rgba($white, 0.8);
+  }
+
+  .stat-description {
+    color: rgba($white, 0.5);
+  }
+}
+
+// Value
+.stat-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: inherit;
+  gap: 4px;
+  margin-bottom: $spacing-xs;
+}
+
+.stat-number {
+  font-family: $font-heading;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: $font-weight-regular;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-prefix,
+.stat-suffix {
+  font-family: $font-heading;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+// Label
+.stat-label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+// Description
+.stat-description {
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  max-width: 250px;
+
+  .stat-item-center & {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stat-item-right & {
+    margin-left: auto;
+  }
+}

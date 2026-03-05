@@ -1,0 +1,40 @@
+<section class="day-pass" id="daypass">
+  <div class="day-pass-inner">
+    <div class="day-pass-content" appFadeIn="up">
+      <span class="section-label">Open to Everyone</span>
+      <h2 class="section-title">Pool <em>Day Pass</em></h2>
+      <p class="day-pass-desc">
+        You don't need to be a hotel guest to enjoy The Oasis. Our day pass gives you full access to Ragama's only swimming pool, complete with sun loungers, towels, and poolside service.
+      </p>
+
+      <div class="day-pass-pricing">
+        @for (row of pricing; track row.label) {
+          <div class="day-pass-price-row">
+            <span class="day-pass-price-label">{{ row.label }}</span>
+            <span class="day-pass-price-value">{{ row.price }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="day-pass-includes">
+        @for (item of includes; track item.text) {
+          <div class="day-pass-include">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            {{ item.text }}
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="day-pass-image" appFadeIn="up" [fadeDelay]="0.2">
+      <img 
+        src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=800&q=85" 
+        alt="Pool day pass"
+        loading="lazy"
+      />
+      <span class="day-pass-image-badge">Walk-ins Welcome</span>
+    </div>
+  </div>
+</section>

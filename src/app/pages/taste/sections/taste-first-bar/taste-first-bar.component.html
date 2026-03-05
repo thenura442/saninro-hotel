@@ -1,0 +1,25 @@
+<section class="first-bar-section">
+  <div class="first-bar-inner" appFadeIn="up">
+    <div class="first-bar-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M8 22h8M12 2v20M17 6H3l5 6H3l7 10 7-10h-5l5-6H7" />
+      </svg>
+    </div>
+    <h2 class="first-bar-title">Ragama's First <em>Cocktail Bar</em></h2>
+    <p class="first-bar-desc">
+      Breaking new ground in the heart of Ragama. Cloud 7 brings craft cocktails, signature mocktails, and an elevated bar experience to a region that's never seen anything like it. This isn't just a restaurant—it's a revolution.
+    </p>
+    <div class="first-bar-highlights">
+      @for (highlight of highlights; track highlight.label) {
+        <div class="first-bar-highlight">
+          <div class="first-bar-highlight-icon">
+            <svg viewBox="0 0 24 24">
+              <path [attr.d]="getIconPath(highlight.icon)" />
+            </svg>
+          </div>
+          <span>{{ highlight.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

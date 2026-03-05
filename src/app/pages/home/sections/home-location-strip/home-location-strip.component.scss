@@ -1,0 +1,63 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.location-strip {
+  background: $off-white;
+  padding: 100px 60px;
+
+  @include desktop-small {
+    padding: 80px 40px;
+  }
+
+  @include mobile {
+    padding: 60px $spacing-md;
+  }
+}
+
+.location-inner {
+  max-width: $breakpoint-2xl;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 60px;
+
+  @include desktop-small {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.location-item {
+  text-align: left;
+}
+
+.location-number {
+  font-family: $font-heading;
+  font-size: 3.5rem;
+  line-height: 1;
+  margin-bottom: 12px;
+  color: $accent-warm;
+
+  @include mobile {
+    font-size: 2.5rem;
+  }
+}
+
+.location-unit {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $black;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.location-desc {
+  font-size: 0.9rem;
+  color: $gray;
+  line-height: 1.5;
+}

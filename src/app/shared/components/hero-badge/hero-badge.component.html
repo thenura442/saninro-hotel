@@ -1,0 +1,14 @@
+<div 
+  class="hero-badge"
+  [ngClass]="{
+    'hero-badge-gradient': variant === 'gradient',
+    'hero-badge-outline': variant === 'outline',
+    'hero-badge-solid': variant === 'solid',
+    'hero-badge-pulse': pulse
+  }"
+>
+  @if (icon) {
+    <app-icon [name]="icon" size="sm" class="hero-badge-icon" />
+  }
+  <span class="hero-badge-text">{{ text }}</span>
+</div>

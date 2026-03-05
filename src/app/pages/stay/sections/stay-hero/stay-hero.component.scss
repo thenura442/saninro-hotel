@@ -1,0 +1,86 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.page-hero {
+  height: 70vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  background: $black;
+  overflow: hidden;
+}
+
+.page-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+  }
+}
+
+.page-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba($black, 0.9) 0%,
+    rgba($black, 0.3) 50%,
+    rgba($black, 0.4) 100%
+  );
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px 80px;
+  max-width: 900px;
+
+  @include tablet {
+    padding: 0 $spacing-lg 60px;
+  }
+
+  @include mobile {
+    padding: 0 $spacing-md 60px;
+  }
+}
+
+.page-hero-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $accent-light;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.page-hero-title {
+  font-family: $font-heading;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: $white;
+  line-height: 1.15;
+  margin-bottom: 24px;
+
+  em {
+    font-family: $font-accent;
+    font-style: italic;
+    color: $accent-light;
+  }
+}
+
+.page-hero-desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba($white, 0.7);
+  max-width: 500px;
+}

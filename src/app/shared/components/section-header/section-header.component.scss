@@ -1,0 +1,86 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.section-header {
+  margin-bottom: $spacing-xl;
+
+  &-label {
+    display: inline-block;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    letter-spacing: $letter-spacing-widest;
+    text-transform: uppercase;
+    margin-bottom: $spacing-sm;
+  }
+
+  &-title {
+    @include heading-style;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: $spacing-sm;
+
+    em {
+      @include italic-accent;
+    }
+  }
+
+  &-subtitle {
+    font-size: $font-size-md;
+    line-height: $line-height-relaxed;
+    max-width: 600px;
+  }
+}
+
+// Alignment
+.section-header-left {
+  text-align: left;
+}
+
+.section-header-center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+
+  .section-header-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.section-header-right {
+  text-align: right;
+  margin-left: auto;
+
+  .section-header-subtitle {
+    margin-left: auto;
+  }
+}
+
+// Light theme (for light backgrounds)
+.section-header-light {
+  .section-header-label {
+    color: $accent;
+  }
+
+  .section-header-title {
+    color: $black;
+  }
+
+  .section-header-subtitle {
+    color: $gray;
+  }
+}
+
+// Dark theme (for dark backgrounds)
+.section-header-dark {
+  .section-header-label {
+    color: $accent-light;
+  }
+
+  .section-header-title {
+    color: $white;
+  }
+
+  .section-header-subtitle {
+    color: rgba($white, 0.6);
+  }
+}

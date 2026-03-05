@@ -1,0 +1,16 @@
+<div 
+  class="map-wrapper"
+  [style.height]="height"
+>
+  <div 
+    #mapContainer 
+    class="map-container"
+  ></div>
+
+  <!-- Loading fallback for SSR -->
+  @if (!isBrowser) {
+    <div class="map-fallback">
+      <span>Loading map...</span>
+    </div>
+  }
+</div>

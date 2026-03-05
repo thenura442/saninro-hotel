@@ -1,0 +1,80 @@
+<section class="offers-section">
+  <!-- Results Count -->
+  <div class="offers-results">
+    <p>
+      Showing <strong>{{ offerCount }}</strong> 
+      {{ offerCount === 1 ? 'offer' : 'offers' }}
+      @if (currentFilter !== 'all') {
+        <span class="filter-label">in {{ currentFilter | titlecase }}</span>
+      }
+    </p>
+  </div>
+
+  <!-- Offers Grid -->
+  <div class="offers-grid">
+    @for (offer of filteredOffers(); track offer.id; let i = $index) {
+      <div 
+        class="offer-card" 
+        appFadeIn="up" 
+        [fadeDelay]="i * 0.1"
+      >
+        <span class="offer-card-badge" [class]="offer.badgeType">
+          {{ offer.badge }}
+        </span>
+
+        <div class="offer-card-image">
+          <img [src]="offer.image" [alt]="offer.name" loading="lazy" />
+          <span class="offer-card-category">{{ offer.categoryLabel }}</span>
+        </div>
+
+        <div class="offer-card-content">
+          <h3 class="offer-card-name">{{ offer.name }}</h3>
+          <p class="offer-card-desc">{{ offer.description }}</p>
+
+          <div class="offer-card-includes">
+            <h4>Includes</h4>
+            <ul>
+              @for (item of offer.includes; track item.text) {
+                <li>
+                  <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  {{ item.text }}
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="offer-card-footer">
+            <div class="offer-card-pricing">
+              @if (offer.originalPrice) {
+                <span class="offer-card-original">{{ offer.originalPrice }}</span>
+              }
+              <span class="offer-card-price">{{ offer.price }}</span>
+              <span class="offer-card-price-note">{{ offer.priceNote }}</span>
+            </div>
+            <a [routerLink]="offer.ctaLink" class="offer-card-cta">
+              {{ offer.ctaText }}
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Empty State -->
+  @if (offerCount === 0) {
+    <div class="offers-empty">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="8" y1="15" x2="16" y2="15" />
+          <line x1="9" y1="9" x2="9.01" y2="9" />
+          <line x1="15" y1="9" x2="15.01" y2="9" />
+        </svg>
+      </div>
+      <h3>No offers found</h3>
+      <p>We don't have any offers in this category right now. Check back soon or explore our other offers!</p>
+    </div>
+  }
+</section>

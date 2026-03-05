@@ -1,0 +1,32 @@
+<section class="guest-profiles">
+  <div class="guest-profiles-header" appFadeIn="up">
+    <span class="guest-profiles-label">Who We Serve</span>
+    <h2 class="guest-profiles-title">Made for <em>Travelers</em></h2>
+    <p class="guest-profiles-subtitle">Three types of guests. One perfect stay. We understand why you're here.</p>
+  </div>
+
+  <div class="profiles-grid">
+    @for (profile of profiles; track profile.title; let i = $index) {
+      <div class="profile-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+        <div class="profile-card-icon">
+          <svg viewBox="0 0 24 24">
+            <path [attr.d]="getIconPath(profile.icon)" />
+          </svg>
+        </div>
+        <h3 class="profile-card-title">{{ profile.title }}</h3>
+        <span class="profile-card-subtitle">{{ profile.subtitle }}</span>
+        <p class="profile-card-desc">{{ profile.description }}</p>
+        <ul class="profile-card-features">
+          @for (feature of profile.features; track feature) {
+            <li>
+              <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              {{ feature }}
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>

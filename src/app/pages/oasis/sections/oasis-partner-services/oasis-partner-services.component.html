@@ -1,0 +1,36 @@
+<section class="partner-services">
+  <div class="partner-services-glow left"></div>
+  <div class="partner-services-glow right"></div>
+
+  <div class="partner-services-inner">
+    <div class="partner-services-header" appFadeIn="up">
+      <span class="section-label">Complete Wellness</span>
+      <h2 class="section-title">Beyond the <em>Pool</em></h2>
+      <p class="section-subtitle">On-site fitness and beauty services to complement your visit</p>
+    </div>
+
+    <div class="services-grid">
+      @for (service of services; track service.title; let i = $index) {
+        <div class="service-card" appFadeIn="up" [fadeDelay]="i * 0.15">
+          <div class="service-card-header">
+            <div class="service-card-icon">
+              <svg viewBox="0 0 24 24">
+                <path [attr.d]="getIconPath(service.icon)" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="service-card-title">{{ service.title }}</h3>
+              <span class="service-card-badge">{{ service.badge }}</span>
+            </div>
+          </div>
+          <p class="service-card-desc">{{ service.description }}</p>
+          <div class="service-card-features">
+            @for (feature of service.features; track feature.text) {
+              <span class="service-card-feature">{{ feature.text }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

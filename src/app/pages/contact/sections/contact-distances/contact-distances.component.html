@@ -1,0 +1,21 @@
+<section class="distance-badges">
+  <div class="distance-badges-header" appFadeIn="up">
+    <span class="section-label">Proximity</span>
+    <h2 class="section-title">How Close Are <em>We</em></h2>
+  </div>
+
+  <div class="distance-grid">
+    @for (distance of distances; track distance.title; let i = $index) {
+      <div class="distance-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+        <div class="distance-card-icon">
+          <svg viewBox="0 0 24 24">
+            <path [attr.d]="getIconPath(distance.icon)" />
+          </svg>
+        </div>
+        <h3>{{ distance.title }}</h3>
+        <div class="distance-card-value">{{ distance.value }}</div>
+        <p>{{ distance.description }}</p>
+      </div>
+    }
+  </div>
+</section>

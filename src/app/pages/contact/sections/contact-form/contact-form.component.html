@@ -1,0 +1,112 @@
+<section class="form-section" id="contact-form">
+  <div class="form-section-glow left"></div>
+  <div class="form-section-glow right"></div>
+
+  <div class="form-container">
+    <div class="form-intro" appFadeIn="up">
+      <h2>Send Us a <em>Message</em></h2>
+      <p>
+        Questions about your stay, event inquiries, or just want to say hello? 
+        We typically respond within 2 hours during business hours.
+      </p>
+
+      <div class="form-intro-items">
+        @for (item of introItems; track item.text) {
+          <div class="form-intro-item">
+            <div class="form-intro-item-icon">
+              <svg viewBox="0 0 24 24">
+                <path [attr.d]="getIconPath(item.icon)" />
+              </svg>
+            </div>
+            <p>{{ item.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (isSubmitted()) {
+      <div class="form-success" appFadeIn="up">
+        <div class="form-success-icon">
+          <svg viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. We'll get back to you within 2 hours.</p>
+      </div>
+    } @else {
+      <form class="contact-form" (ngSubmit)="onSubmit()" appFadeIn="up" [fadeDelay]="0.2">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input 
+              type="text" 
+              id="name"
+              [(ngModel)]="formData.name"
+              name="name"
+              placeholder="John Doe" 
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input 
+              type="email" 
+              id="email"
+              [(ngModel)]="formData.email"
+              name="email"
+              placeholder="john@example.com" 
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input 
+              type="tel" 
+              id="phone"
+              [(ngModel)]="formData.phone"
+              name="phone"
+              placeholder="+94 77 123 4567"
+            />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select 
+              id="subject"
+              [(ngModel)]="formData.subject"
+              name="subject"
+              required
+            >
+              @for (subject of subjects; track subject.value) {
+                <option [value]="subject.value">{{ subject.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group full">
+            <label for="message">Message</label>
+            <textarea 
+              id="message"
+              [(ngModel)]="formData.message"
+              name="message"
+              placeholder="Tell us more about your inquiry..."
+            ></textarea>
+          </div>
+        </div>
+
+        <button 
+          type="submit" 
+          class="form-submit"
+          [disabled]="isSubmitting()"
+        >
+          {{ isSubmitting() ? 'Sending...' : 'Send Message' }}
+        </button>
+      </form>
+    }
+  </div>
+</section>

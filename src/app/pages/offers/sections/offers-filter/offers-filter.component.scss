@@ -1,0 +1,54 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.filter-section {
+  padding: 60px 60px 0;
+  background: $off-white;
+
+  @include desktop-small {
+    padding: 50px 40px 0;
+  }
+
+  @include mobile {
+    padding: 40px $spacing-md 0;
+  }
+}
+
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: 0 auto;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.filter-tab {
+  padding: 12px 24px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid $gray-light;
+  color: $gray;
+  cursor: pointer;
+  border-radius: 100px;
+  transition: all 0.3s ease;
+  font-family: $font-body;
+
+  &:hover {
+    border-color: $accent;
+    color: $accent;
+  }
+
+  &.active {
+    background: $accent-gradient;
+    border-color: transparent;
+    color: $white;
+  }
+}

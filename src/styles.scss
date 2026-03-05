@@ -1,0 +1,105 @@
+/* You can add global styles to this file, and also import other style files */
+// ============================================
+// SANINRO HOTEL - MAIN STYLES
+// ============================================
+
+// Partials
+@use 'styles/variables' as *;
+@use 'styles/reset';
+@use 'styles/mixins' as *;
+@use 'styles/typography';
+@use 'styles/animations';
+@use 'styles/buttons';
+@use 'styles/forms';
+@use 'styles/utilities';
+
+// ============================================
+// BASE STYLES
+// ============================================
+
+body {
+  background-color: $black;
+}
+
+// ============================================
+// GRAIN TEXTURE OVERLAY
+// ============================================
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+// ============================================
+// SELECTION
+// ============================================
+
+::selection {
+  background-color: $accent;
+  color: $white;
+}
+
+::-moz-selection {
+  background-color: $accent;
+  color: $white;
+}
+
+// ============================================
+// SCROLLBAR
+// ============================================
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $dark;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $accent;
+  border-radius: $border-radius-sm;
+
+  &:hover {
+    background: $accent-light;
+  }
+}
+
+// Firefox
+* {
+  scrollbar-width: thin;
+  scrollbar-color: $accent $dark;
+}
+
+// ============================================
+// FOCUS STYLES
+// ============================================
+
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 2px;
+}
+
+// ============================================
+// IMAGE LOADING
+// ============================================
+
+img {
+  &[loading="lazy"] {
+    opacity: 0;
+    transition: opacity $transition-slow;
+
+    &.loaded {
+      opacity: 1;
+    }
+  }
+}

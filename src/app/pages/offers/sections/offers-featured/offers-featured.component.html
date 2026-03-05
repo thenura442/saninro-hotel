@@ -1,0 +1,43 @@
+<section class="featured-offer">
+  <div class="featured-offer-glow left"></div>
+  <div class="featured-offer-glow right"></div>
+
+  <div class="featured-offer-inner">
+    <div class="featured-offer-content" appFadeIn="up">
+      <span class="featured-offer-badge">✦ Featured Package</span>
+      <h2 class="featured-offer-title">Honeymoon <em>Escape</em></h2>
+      <p class="featured-offer-desc">
+        Three nights of pure romance. Executive suite with pool view, daily breakfast in bed, couples spa treatment, and a sunset dinner at Cloud 7.
+      </p>
+
+      <div class="featured-offer-features">
+        @for (feature of features; track feature.label) {
+          <div class="featured-offer-feature">
+            <div class="featured-offer-feature-icon">
+              <svg viewBox="0 0 24 24">
+                <path [attr.d]="getIconPath(feature.icon)" />
+              </svg>
+            </div>
+            <span>{{ feature.label }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="featured-offer-pricing">
+        <span class="featured-offer-original">Rs. 120,000</span>
+        <span class="featured-offer-price">Rs. 95,000</span>
+        <span class="featured-offer-price-note">per couple</span>
+      </div>
+
+      <a routerLink="/contact" class="featured-offer-cta">Book Honeymoon Package</a>
+    </div>
+
+    <div class="featured-offer-image" appFadeIn="up" [fadeDelay]="0.2">
+      <img 
+        src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85" 
+        alt="Honeymoon Package"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>

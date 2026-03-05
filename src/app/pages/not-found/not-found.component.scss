@@ -1,0 +1,360 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.not-found {
+  min-height: 100vh;
+  background: $black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 60px 60px;
+
+  @include tablet {
+    padding: 100px 40px 40px;
+  }
+
+  @include mobile {
+    padding: 100px $spacing-md 40px;
+  }
+}
+
+// Decorative elements
+.not-found-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-element {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+
+  &--1 {
+    width: 300px;
+    height: 300px;
+    background: $accent-gradient;
+    top: 10%;
+    left: -100px;
+    filter: blur(60px);
+  }
+
+  &--2 {
+    width: 200px;
+    height: 200px;
+    background: $accent-warm;
+    top: 60%;
+    right: -50px;
+    filter: blur(50px);
+  }
+
+  &--3 {
+    width: 150px;
+    height: 150px;
+    background: $accent-light;
+    bottom: 20%;
+    left: 30%;
+    filter: blur(40px);
+  }
+}
+
+.glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.08;
+
+  &--left {
+    background: $accent;
+    top: -200px;
+    left: -200px;
+  }
+
+  &--right {
+    background: $accent-warm;
+    bottom: -200px;
+    right: -200px;
+  }
+}
+
+// Main content
+.not-found-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+}
+
+.not-found-main {
+  margin-bottom: 80px;
+
+  @include mobile {
+    margin-bottom: 60px;
+  }
+}
+
+// 404 Code display
+.not-found-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.code-digit {
+  font-family: $font-heading;
+  font-size: clamp(6rem, 15vw, 10rem);
+  font-weight: 400;
+  background: $accent-gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.code-icon {
+  width: clamp(80px, 12vw, 120px);
+  height: clamp(80px, 12vw, 120px);
+  background: rgba($white, 0.05);
+  border: 1px solid rgba($white, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 50%;
+    height: 50%;
+    stroke: $accent-light;
+    stroke-width: 1.5;
+    fill: none;
+  }
+}
+
+.not-found-title {
+  font-family: $font-heading;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 400;
+  color: $white;
+  margin-bottom: 20px;
+}
+
+.not-found-desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba($white, 0.6);
+  max-width: 500px;
+  margin: 0 auto 40px;
+
+  @include mobile {
+    font-size: 0.95rem;
+  }
+}
+
+// CTA Buttons
+.not-found-cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-family: $font-body;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  @include mobile {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.cta-btn--primary {
+  background: $accent-gradient;
+  color: $white;
+  border: none;
+
+  &:hover {
+    background: $accent-gradient-hover;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px $accent-glow;
+  }
+}
+
+.cta-btn--secondary {
+  background: transparent;
+  color: $white;
+  border: 1px solid rgba($white, 0.2);
+
+  &:hover {
+    border-color: $accent-light;
+    color: $accent-light;
+  }
+}
+
+// Quick Links
+.not-found-links {
+  border-top: 1px solid rgba($white, 0.08);
+  padding-top: 60px;
+
+  @include mobile {
+    padding-top: 40px;
+  }
+}
+
+.links-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba($white, 0.4);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quick-link-card {
+  background: rgba($white, 0.03);
+  border: 1px solid rgba($white, 0.06);
+  border-radius: 12px;
+  padding: 24px;
+  text-decoration: none;
+  text-align: left;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: $accent-gradient;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background: rgba($white, 0.05);
+    border-color: rgba($white, 0.1);
+    transform: translateY(-4px);
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .quick-link-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .quick-link-label {
+      color: $accent-light;
+    }
+  }
+}
+
+.quick-link-label {
+  display: block;
+  font-family: $font-heading;
+  font-size: 1.1rem;
+  color: $white;
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.quick-link-desc {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba($white, 0.5);
+  line-height: 1.5;
+}
+
+.quick-link-arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: $accent-light;
+    stroke-width: 2;
+    fill: none;
+  }
+}
+
+// Footer
+.not-found-footer {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  text-align: center;
+
+  p {
+    font-size: 0.85rem;
+    color: rgba($white, 0.4);
+  }
+
+  a {
+    color: $accent-light;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $white;
+    }
+  }
+
+  @include mobile {
+    position: relative;
+    bottom: auto;
+    margin-top: 60px;
+  }
+}

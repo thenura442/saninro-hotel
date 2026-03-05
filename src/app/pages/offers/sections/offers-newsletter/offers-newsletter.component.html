@@ -1,0 +1,33 @@
+<section class="newsletter">
+  <div class="newsletter-inner" appFadeIn="up">
+    <span class="section-label">Stay Updated</span>
+    <h2 class="section-title">Never Miss a <em>Deal</em></h2>
+    <p class="newsletter-desc">
+      Subscribe for exclusive offers, early access to promotions, and insider tips for your stay.
+    </p>
+
+    @if (isSubscribed()) {
+      <div class="newsletter-success">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+        <span>Thank you for subscribing!</span>
+      </div>
+    } @else {
+      <form class="newsletter-form" (ngSubmit)="onSubmit()">
+        <input 
+          type="email" 
+          [(ngModel)]="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        />
+        <button type="submit" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Subscribing...' : 'Subscribe' }}
+        </button>
+      </form>
+    }
+
+    <p class="newsletter-note">No spam, unsubscribe anytime. We send about 2 emails per month.</p>
+  </div>
+</section>

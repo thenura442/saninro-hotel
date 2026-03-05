@@ -1,0 +1,22 @@
+<section class="proximity-hub">
+  <div class="proximity-hub-header" appFadeIn="up">
+    <span class="proximity-hub-label">Strategic Location</span>
+    <h2 class="proximity-hub-title">At the heart of <em>everything</em></h2>
+  </div>
+
+  <div class="proximity-grid">
+    @for (card of cards; track card.name; let i = $index) {
+      <div class="proximity-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+        <div class="proximity-card-icon">
+          <svg viewBox="0 0 24 24">
+            <path [attr.d]="getIconPath(card.icon)" />
+          </svg>
+        </div>
+        <div class="proximity-card-distance" #counterEl>{{ card.distance }}</div>
+        <div class="proximity-card-unit">{{ card.unit }}</div>
+        <h3 class="proximity-card-name">{{ card.name }}</h3>
+        <p class="proximity-card-desc">{{ card.description }}</p>
+      </div>
+    }
+  </div>
+</section>

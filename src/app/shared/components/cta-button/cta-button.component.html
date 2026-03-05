@@ -1,0 +1,77 @@
+@if (isLink) {
+  @if (isExternal) {
+    <!-- External Link -->
+    <a
+      [href]="href"
+      [target]="target"
+      [rel]="target === '_blank' ? 'noopener noreferrer' : null"
+      [ngClass]="buttonClasses"
+      [attr.aria-label]="ariaLabel || label"
+      [attr.aria-disabled]="disabled"
+      [appMagnetic]="magnetic ? 0.2 : 0"
+      (click)="onClick($event)"
+    >
+      @if (loading) {
+        <span class="cta-spinner"></span>
+      }
+      
+      @if (icon && iconPosition === 'left' && !loading) {
+        <app-icon [name]="icon" size="sm" class="cta-icon" />
+      }
+      
+      <span class="cta-label">{{ label }}</span>
+      
+      @if (icon && iconPosition === 'right' && !loading) {
+        <app-icon [name]="icon" size="sm" class="cta-icon" />
+      }
+    </a>
+  } @else {
+    <!-- Router Link -->
+    <a
+      [routerLink]="routerLink || href"
+      [ngClass]="buttonClasses"
+      [attr.aria-label]="ariaLabel || label"
+      [attr.aria-disabled]="disabled"
+      [appMagnetic]="magnetic ? 0.2 : 0"
+      (click)="onClick($event)"
+    >
+      @if (loading) {
+        <span class="cta-spinner"></span>
+      }
+      
+      @if (icon && iconPosition === 'left' && !loading) {
+        <app-icon [name]="icon" size="sm" class="cta-icon" />
+      }
+      
+      <span class="cta-label">{{ label }}</span>
+      
+      @if (icon && iconPosition === 'right' && !loading) {
+        <app-icon [name]="icon" size="sm" class="cta-icon" />
+      }
+    </a>
+  }
+} @else {
+  <!-- Button -->
+  <button
+    type="button"
+    [ngClass]="buttonClasses"
+    [disabled]="disabled || loading"
+    [attr.aria-label]="ariaLabel || label"
+    [appMagnetic]="magnetic ? 0.2 : 0"
+    (click)="onClick($event)"
+  >
+    @if (loading) {
+      <span class="cta-spinner"></span>
+    }
+    
+    @if (icon && iconPosition === 'left' && !loading) {
+      <app-icon [name]="icon" size="sm" class="cta-icon" />
+    }
+    
+    <span class="cta-label">{{ label }}</span>
+    
+    @if (icon && iconPosition === 'right' && !loading) {
+      <app-icon [name]="icon" size="sm" class="cta-icon" />
+    }
+  </button>
+}

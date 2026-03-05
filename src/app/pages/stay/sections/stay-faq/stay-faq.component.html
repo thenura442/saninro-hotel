@@ -1,0 +1,27 @@
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header" appFadeIn="up">
+      <span class="faq-label">Need Answers?</span>
+      <h2 class="faq-title">Common <em>Questions</em></h2>
+    </div>
+
+    @for (faq of faqs; track faq.question; let i = $index) {
+      <div 
+        class="faq-item" 
+        [class.active]="isActive(i)"
+        appFadeIn="up" 
+        [fadeDelay]="i * 0.05"
+      >
+        <button class="faq-question" (click)="toggleFaq(i)">
+          <h3>{{ faq.question }}</h3>
+          <span class="icon"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            {{ faq.answer }}
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

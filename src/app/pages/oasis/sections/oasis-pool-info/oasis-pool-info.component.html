@@ -1,0 +1,14 @@
+<section class="pool-info">
+  <div class="pool-info-inner">
+    @for (item of infoItems; track item.title; let i = $index) {
+      <div class="pool-info-item" appFadeIn="up" [fadeDelay]="i * 0.1">
+        <h4>{{ item.title }}</h4>
+        <p>
+          @for (line of item.lines; track line; let last = $last) {
+            {{ line }}@if (!last) {<br>}
+          }
+        </p>
+      </div>
+    }
+  </div>
+</section>

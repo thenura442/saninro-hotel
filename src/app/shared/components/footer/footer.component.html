@@ -1,0 +1,39 @@
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>Saninro</h3>
+      <p>Luxury transit hotel in Ragama, 100m from the railway station. Cloud 7 rooftop dining & the only pool in Ragama.</p>
+    </div>
+
+    @for (column of columns; track column.title) {
+      <div class="footer-col">
+        <h4>{{ column.title }}</h4>
+        <ul>
+          @for (link of column.links; track link.label) {
+            <li>
+              @if (link.external) {
+                <a [href]="link.url">{{ link.label }}</a>
+              } @else {
+                <a [routerLink]="link.url">{{ link.label }}</a>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {{ currentYear }} Saninro Hotel Ragama. 100m from Ragama Railway Station.</p>
+    <div class="footer-social">
+      @for (social of socialLinks; track social.label) {
+        <a [href]="social.url" target="_blank" rel="noopener">{{ social.label }}</a>
+      }
+    </div>
+  </div>
+
+  <div class="footer-partner">
+    <span>Designed & Developed by</span>
+    <a href="https://wooblersocials.com" target="_blank" rel="noopener">Woobler Socials</a>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+<section class="event-types">
+  <div class="section-header" appFadeIn="up">
+    <span class="section-label">Beyond Weddings</span>
+    <h2 class="section-title">Every <em>Celebration</em></h2>
+    <p class="section-subtitle">Our venues host celebrations of every kind</p>
+  </div>
+
+  <div class="events-grid">
+    @for (event of events; track event.title; let i = $index) {
+      <div class="event-card" appFadeIn="up" [fadeDelay]="i * 0.1">
+        <div class="event-card-icon">
+          <svg viewBox="0 0 24 24">
+            <path [attr.d]="getIconPath(event.icon)" />
+          </svg>
+        </div>
+        <h3>{{ event.title }}</h3>
+        <p>{{ event.description }}</p>
+      </div>
+    }
+  </div>
+</section>

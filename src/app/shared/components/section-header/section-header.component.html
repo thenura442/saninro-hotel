@@ -1,0 +1,38 @@
+<header 
+  class="section-header"
+  [ngClass]="{
+    'section-header-left': align === 'left',
+    'section-header-center': align === 'center',
+    'section-header-right': align === 'right',
+    'section-header-dark': dark,
+    'section-header-light': !dark
+  }"
+  [style.maxWidth]="maxWidth"
+>
+  @if (label) {
+    <span 
+      class="section-header-label"
+      [appFadeIn]="animated ? 'up' : 'none'"
+      [fadeDelay]="0"
+    >
+      {{ label }}
+    </span>
+  }
+  
+  <h2 
+    class="section-header-title"
+    [appFadeIn]="animated ? 'up' : 'none'"
+    [fadeDelay]="0.1"
+    [innerHTML]="title"
+  ></h2>
+  
+  @if (subtitle) {
+    <p 
+      class="section-header-subtitle"
+      [appFadeIn]="animated ? 'up' : 'none'"
+      [fadeDelay]="0.2"
+    >
+      {{ subtitle }}
+    </p>
+  }
+</header>

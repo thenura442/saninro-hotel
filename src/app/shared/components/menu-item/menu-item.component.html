@@ -1,0 +1,63 @@
+<article
+  class="menu-item"
+  [ngClass]="{
+    'menu-item-compact': variant === 'compact',
+    'menu-item-with-image': variant === 'with-image',
+    'menu-item-featured': item.featured,
+    'menu-item-dark': dark,
+    'menu-item-light': !dark
+  }"
+  [appFadeIn]="animated ? 'up' : 'none'"
+>
+  <!-- Image (if with-image variant) -->
+  @if (variant === 'with-image' && item.image) {
+    <div class="menu-item-image">
+      <img [appLazyLoad]="optimizedImage" [alt]="item.name" />
+    </div>
+  }
+
+  <!-- Content -->
+  <div class="menu-item-content">
+    <div class="menu-item-header">
+      <div class="menu-item-title-row">
+        <h4 class="menu-item-name">{{ item.name }}</h4>
+        
+        <!-- Dietary Tags -->
+        @if (item.dietary && item.dietary.length > 0) {
+          <div class="menu-item-dietary">
+            @for (diet of item.dietary; track diet) {
+              <span 
+                class="menu-item-dietary-tag" 
+                [title]="getDietaryTitle(diet)"
+                [ngClass]="'dietary-' + diet"
+              >
+                {{ getDietaryLabel(diet) }}
+              </span>
+            }
+          </div>
+        }
+        
+        <span class="menu-item-dots"></span>
+        <span class="menu-item-price">${{ item.price }}</span>
+      </div>
+
+      <!-- Tags -->
+      @if (item.tags && item.tags.length > 0 && variant !== 'compact') {
+        <div class="menu-item-tags">
+          @for (tag of item.tags; track tag) {
+            <span class="menu-item-tag">{{ tag }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    @if (variant !== 'compact') {
+      <p class="menu-item-description">{{ item.description }}</p>
+    }
+  </div>
+
+  <!-- Featured Badge -->
+  @if (item.featured) {
+    <span class="menu-item-badge">Chef's Pick</span>
+  }
+</article>

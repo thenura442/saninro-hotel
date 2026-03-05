@@ -1,0 +1,52 @@
+@use '../../../../styles/variables' as *;
+
+.section-divider-subtle {
+  position: relative;
+  height: 60px;
+  overflow: hidden;
+
+  &.bg-dark {
+    background: $dark;  // #121212
+  }
+
+  &.bg-light {
+    background: $white;
+  }
+
+  &.bg-black {
+    background: $black;  // #0a0a0a
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba($accent-light, 0.1) 15%,
+      rgba($accent-light, 0.3) 30%,
+      rgba($accent-light, 0.5) 50%,
+      rgba($accent-light, 0.3) 70%,
+      rgba($accent-light, 0.1) 85%,
+      transparent 100%
+    );
+    transform: translateY(-50%);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: $accent-gradient;
+    border-radius: 50%;
+    box-shadow: 0 0 20px $accent-glow;
+  }
+}

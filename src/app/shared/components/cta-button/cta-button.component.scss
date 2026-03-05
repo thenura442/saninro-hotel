@@ -1,0 +1,121 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.cta-button {
+  @include button-base;
+  position: relative;
+  overflow: hidden;
+
+  .cta-icon {
+    transition: transform $transition-base;
+  }
+
+  &:hover:not(.cta-disabled) {
+    .cta-icon {
+      transform: translateX(4px);
+    }
+  }
+
+  &.cta-icon-left:hover:not(.cta-disabled) {
+    .cta-icon {
+      transform: translateX(-4px);
+    }
+  }
+}
+
+// Variants
+.cta-primary {
+  @include button-primary;
+}
+
+.cta-secondary {
+  @include button-secondary;
+}
+
+.cta-outline {
+  padding: 16px 32px;
+  background: transparent;
+  color: $black;
+  border: 1px solid $black;
+
+  &:hover:not(.cta-disabled) {
+    background: $black;
+    color: $white;
+  }
+}
+
+.cta-outline-light {
+  padding: 16px 32px;
+  background: transparent;
+  color: $white;
+  border: 1px solid rgba($white, 0.3);
+
+  &:hover:not(.cta-disabled) {
+    background: rgba($white, 0.1);
+    border-color: $white;
+  }
+}
+
+.cta-text {
+  padding: 8px 0;
+  background: transparent;
+  color: $accent;
+  border: none;
+
+  &:hover:not(.cta-disabled) {
+    color: $accent-light;
+  }
+}
+
+// Sizes
+.cta-sm {
+  padding: 12px 24px;
+  font-size: $font-size-xs;
+}
+
+.cta-md {
+  padding: 16px 32px;
+}
+
+.cta-lg {
+  padding: 20px 44px;
+  font-size: 0.85rem;
+}
+
+// States
+.cta-full-width {
+  width: 100%;
+}
+
+.cta-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.cta-loading {
+  .cta-label,
+  .cta-icon {
+    opacity: 0;
+  }
+}
+
+// Spinner
+.cta-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}

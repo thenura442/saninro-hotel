@@ -1,0 +1,13 @@
+<section class="filter-section" id="offers">
+  <div class="filter-tabs">
+    @for (filter of filters; track filter.id) {
+      <button 
+        class="filter-tab" 
+        [class.active]="isActive(filter.id)"
+        (click)="setFilter(filter.id)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+</section>
